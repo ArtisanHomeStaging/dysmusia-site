@@ -56,6 +56,50 @@
     width:100%; padding:11px 14px; border:1px solid var(--line); border-radius:8px; margin-bottom:12px; font-size:14px;
   }
   .hidden{display:none;}
+
+  /* ---- Research admin additions ---- */
+  .row-card{
+    border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin-bottom:10px; background:var(--paper);
+  }
+  .row-head{display:flex; align-items:center; gap:12px; flex-wrap:wrap;}
+  .row-icon{color:var(--purple); flex-shrink:0;}
+  .row-title{font-weight:600; font-size:14.5px; flex:1; min-width:160px;}
+  .row-sub{font-size:12px; color:var(--ink-soft); font-family:'IBM Plex Mono',monospace;}
+  .row-actions{display:flex; gap:6px; flex-wrap:wrap;}
+  .row-actions button{
+    font-family:'Inter',sans-serif; font-size:12px; font-weight:600; padding:6px 10px; border-radius:7px;
+    border:1px solid var(--line); background:#fff; color:var(--ink); cursor:pointer;
+  }
+  .row-actions button:hover{border-color:var(--purple); color:var(--purple);}
+  .row-actions button.danger:hover{border-color:#B33; color:#B33;}
+  .badge{
+    font-family:'IBM Plex Mono',monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:0.06em;
+    padding:3px 8px; border-radius:20px; white-space:nowrap;
+  }
+  .badge-missing{background:#FBEFD9; color:#8A6417;}
+  .badge-complete{background:var(--lavender); color:var(--purple-deep);}
+  .inline-editor{
+    margin-top:14px; padding-top:14px; border-top:1px dashed var(--line);
+  }
+  .field-example{font-size:11.5px; color:var(--ink-soft); margin:4px 0 0;}
+  .checkbox-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:8px 16px;}
+  .checkbox-row{display:flex; align-items:center; gap:8px; font-size:13.5px;}
+  .checkbox-row input{width:auto;}
+  .icon-select-row{display:flex; align-items:center; gap:10px;}
+  .confirm-delete{
+    background:#FDEAEA; border:1px solid #E7B9B9; border-radius:10px; padding:12px 16px; margin-top:10px;
+    font-size:13px; color:#7A2222; display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+  }
+  .confirm-delete button{
+    font-family:'Inter',sans-serif; font-size:12.5px; font-weight:600; padding:6px 12px; border-radius:7px; cursor:pointer;
+  }
+  .confirm-delete .yes{background:#B33; color:#fff; border:none;}
+  .confirm-delete .no{background:#fff; border:1px solid var(--line); color:var(--ink);}
+  .preview-card{
+    background:#fff; border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin-top:12px; font-size:13px; line-height:1.6;
+  }
+  .preview-card h4{margin:0 0 8px; font-size:15px;}
+  .section-divider{border:none; border-top:1px solid var(--line); margin:40px 0;}
 </style>
 </head>
 <body>
@@ -119,8 +163,54 @@
     <div class="page-tabs" id="pageTabs"></div>
     <form id="adminForm"></form>
   </div>
+
+  <hr class="section-divider">
+
+  <div class="admin-wrap" id="researchAdminWrap">
+    <div class="admin-actions wrap" style="position:static; margin:0 0 28px; padding:0 0 20px;">
+      <a class="btn purple" href="pages/research.html?preview=1" target="_blank">Preview topics &#8599;</a>
+      <a class="btn purple" href="pages/research-summaries.html?preview=1" target="_blank">Preview summaries &#8599;</a>
+      <a class="btn purple" href="pages/research-timeline.html?preview=1" target="_blank">Preview timeline &#8599;</a>
+      <a class="btn purple" href="pages/research-map.html?preview=1" target="_blank">Preview map &#8599;</a>
+      <button class="btn gold" id="publishResearchBtn" type="button">Publish to GitHub</button>
+      <button class="btn ghost" id="downloadResearchBtn" type="button">Download research.json</button>
+      <span class="status" id="researchStatusText">Loading research.json&hellip;</span>
+    </div>
+
+    <div class="admin-head">
+      <h1>Edit research content</h1>
+      <p>Add, edit, reorder, and delete topic categories and research articles. Everything here publishes to <code>research.json</code> — a separate file from the page-wording editor above.</p>
+    </div>
+
+    <fieldset>
+      <legend>Research data path</legend>
+      <div class="field">
+        <label for="ghResearchPath">Path to research.json in the repo</label>
+        <input type="text" id="ghResearchPath" placeholder="research.json">
+      </div>
+      <p style="font-size:12px; color:var(--ink-soft); margin:10px 0 0; line-height:1.6;">Uses the same GitHub connection (owner, repo, branch, token) set in the fieldset above.</p>
+    </fieldset>
+
+    <div class="field" style="max-width:420px; margin:0 0 28px;">
+      <label for="researchSearch">Search categories and articles</label>
+      <input type="text" id="researchSearch" placeholder="e.g. H&eacute;bert, rhythm, Montreal&hellip;">
+    </div>
+
+    <fieldset>
+      <legend>Categories</legend>
+      <div id="categoryList"></div>
+      <button class="btn ghost" type="button" id="addCategoryBtn" style="margin-top:8px;">+ Add category</button>
+    </fieldset>
+
+    <fieldset>
+      <legend>Articles</legend>
+      <div id="articleList"></div>
+      <button class="btn ghost" type="button" id="addArticleBtn" style="margin-top:8px;">+ Add article</button>
+    </fieldset>
+  </div>
 </div>
 
+<script src="research-loader.js"></script>
 <script>
   // ---- Not real security — just keeps this out of casual reach. ----
   var PASSPHRASE = 'dysmusia2026';
@@ -135,6 +225,7 @@
       document.getElementById('lockScreen').classList.add('hidden');
       document.getElementById('adminApp').classList.remove('hidden');
       init();
+      loadResearch();
     } else {
       document.getElementById('lockError').style.display = 'block';
     }
@@ -379,7 +470,7 @@
   }
 
   // ---- GitHub connection settings (remembered per-device in localStorage) ----
-  var GH_FIELDS = ['ghOwner', 'ghRepo', 'ghBranch', 'ghPath', 'ghToken'];
+  var GH_FIELDS = ['ghOwner', 'ghRepo', 'ghBranch', 'ghPath', 'ghResearchPath', 'ghToken'];
   var GH_STORAGE_PREFIX = 'dysmusia_gh_';
 
   function loadGhSettings() {
@@ -391,6 +482,7 @@
     document.getElementById('ghRemember').checked = rememberSaved !== 'false';
     if (!document.getElementById('ghBranch').value) document.getElementById('ghBranch').value = 'main';
     if (!document.getElementById('ghPath').value) document.getElementById('ghPath').value = 'content.json';
+    if (!document.getElementById('ghResearchPath').value) document.getElementById('ghResearchPath').value = 'research.json';
   }
 
   function saveGhSettings() {
@@ -487,6 +579,598 @@
     URL.revokeObjectURL(url);
     document.getElementById('statusText').textContent = 'Downloaded — now replace content.json in your repo';
   });
+
+  // =========================================================
+  // Research content admin (research.json) — categories & articles
+  // =========================================================
+  var researchContent = null; // { categories: [...], articles: [...] }
+  var openCategoryEditorId = null; // category id currently being edited, or 'NEW'
+  var openArticleEditorId = null;  // article id currently being edited, or 'NEW'
+  var pendingDelete = null;        // { kind: 'category'|'article', id: '...' }
+
+  var ICON_NAMES = ['note', 'link', 'brain', 'pulse', 'quote', 'book', 'check', 'stack'];
+
+  function slugify(str) {
+    return String(str || '').toLowerCase().trim()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/(^-|-$)/g, '') || 'item';
+  }
+  function uniqueId(base, existingIds) {
+    var id = base, n = 2;
+    while (existingIds.indexOf(id) !== -1) { id = base + '-' + n; n++; }
+    return id;
+  }
+
+  function loadResearch() {
+    fetch('research.json')
+      .then(function (res) { return res.json(); })
+      .then(function (data) {
+        researchContent = data;
+        researchContent.categories = researchContent.categories || [];
+        researchContent.articles = researchContent.articles || [];
+        renderCategoryList();
+        renderArticleList();
+        document.getElementById('researchStatusText').textContent = 'Loaded research.json';
+      })
+      .catch(function (err) {
+        document.getElementById('researchStatusText').textContent = 'Could not load research.json — is this page being served (not opened as a local file)?';
+        console.error(err);
+      });
+  }
+
+  function saveResearchPreviewDraft() {
+    localStorage.setItem('dysmusia_preview_research', JSON.stringify(researchContent));
+    document.getElementById('researchStatusText').textContent = 'Unsaved edits — preview updated, not yet exported';
+  }
+
+  function researchChanged() {
+    saveResearchPreviewDraft();
+    renderCategoryList();
+    renderArticleList();
+  }
+
+  function matchesSearch(haystackParts, query) {
+    if (!query) return true;
+    var q = query.toLowerCase();
+    return haystackParts.filter(Boolean).join(' ').toLowerCase().indexOf(q) !== -1;
+  }
+
+  // ---------------- Categories ----------------
+
+  function sortedCats() {
+    return researchContent.categories.slice().sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
+  }
+
+  function renderCategoryList() {
+    var wrap = document.getElementById('categoryList');
+    var query = document.getElementById('researchSearch').value.trim();
+    var cats = sortedCats();
+    wrap.innerHTML = '';
+
+    cats.forEach(function (cat, idx) {
+      if (!matchesSearch([cat.title, cat.description, cat.id], query)) return;
+
+      var card = document.createElement('div');
+      card.className = 'row-card';
+
+      var head = document.createElement('div');
+      head.className = 'row-head';
+      head.innerHTML =
+        DysmusiaResearch.iconSvg(cat.icon) +
+        '<div class="row-title">' + DysmusiaResearch.escapeHtml(cat.title || '(untitled category)') +
+        '<div class="row-sub">id: ' + DysmusiaResearch.escapeHtml(cat.id) + '</div></div>';
+
+      var actions = document.createElement('div');
+      actions.className = 'row-actions';
+
+      var upBtn = document.createElement('button');
+      upBtn.type = 'button'; upBtn.textContent = '↑ Up'; upBtn.disabled = idx === 0;
+      upBtn.addEventListener('click', function () { moveCategory(cat.id, -1); });
+
+      var downBtn = document.createElement('button');
+      downBtn.type = 'button'; downBtn.textContent = '↓ Down'; downBtn.disabled = idx === cats.length - 1;
+      downBtn.addEventListener('click', function () { moveCategory(cat.id, 1); });
+
+      var editBtn = document.createElement('button');
+      editBtn.type = 'button'; editBtn.textContent = 'Edit';
+      editBtn.addEventListener('click', function () {
+        openCategoryEditorId = (openCategoryEditorId === cat.id) ? null : cat.id;
+        renderCategoryList();
+      });
+
+      actions.appendChild(upBtn);
+      actions.appendChild(downBtn);
+      actions.appendChild(editBtn);
+
+      if (cat.id !== 'all-research') {
+        var delBtn = document.createElement('button');
+        delBtn.type = 'button'; delBtn.className = 'danger'; delBtn.textContent = 'Delete';
+        delBtn.addEventListener('click', function () {
+          pendingDelete = { kind: 'category', id: cat.id };
+          renderCategoryList();
+        });
+        actions.appendChild(delBtn);
+      }
+
+      head.appendChild(actions);
+      card.appendChild(head);
+
+      if (cat.id === 'all-research') {
+        var note = document.createElement('p');
+        note.className = 'field-example';
+        note.style.marginTop = '8px';
+        note.textContent = 'This category always shows every article and can’t be deleted or re-tagged onto articles.';
+        card.appendChild(note);
+      }
+
+      if (pendingDelete && pendingDelete.kind === 'category' && pendingDelete.id === cat.id) {
+        var confirmBox = document.createElement('div');
+        confirmBox.className = 'confirm-delete';
+        confirmBox.innerHTML = '<span>Delete “' + DysmusiaResearch.escapeHtml(cat.title) + '”? Articles tagged with it will keep the tag but it will no longer appear as a topic. This can’t be undone.</span>';
+        var yesBtn = document.createElement('button'); yesBtn.className = 'yes'; yesBtn.textContent = 'Delete category';
+        yesBtn.addEventListener('click', function () {
+          researchContent.categories = researchContent.categories.filter(function (c) { return c.id !== cat.id; });
+          pendingDelete = null;
+          researchChanged();
+        });
+        var noBtn = document.createElement('button'); noBtn.className = 'no'; noBtn.textContent = 'Cancel';
+        noBtn.addEventListener('click', function () { pendingDelete = null; renderCategoryList(); });
+        confirmBox.appendChild(yesBtn);
+        confirmBox.appendChild(noBtn);
+        card.appendChild(confirmBox);
+      }
+
+      if (openCategoryEditorId === cat.id) {
+        card.appendChild(buildCategoryEditor(cat));
+      }
+
+      wrap.appendChild(card);
+    });
+
+    if (openCategoryEditorId === 'NEW') {
+      var newCard = document.createElement('div');
+      newCard.className = 'row-card';
+      newCard.appendChild(buildCategoryEditor(null));
+      wrap.appendChild(newCard);
+    }
+  }
+
+  function buildCategoryEditor(cat) {
+    var box = document.createElement('div');
+    box.className = 'inline-editor';
+
+    function field(labelText, inputEl, example) {
+      var f = document.createElement('div');
+      f.className = 'field';
+      var l = document.createElement('label');
+      l.textContent = labelText;
+      f.appendChild(l);
+      f.appendChild(inputEl);
+      if (example) {
+        var ex = document.createElement('p');
+        ex.className = 'field-example';
+        ex.textContent = example;
+        f.appendChild(ex);
+      }
+      return f;
+    }
+
+    var titleInput = document.createElement('input');
+    titleInput.type = 'text'; titleInput.value = cat ? cat.title : '';
+    titleInput.placeholder = 'e.g. Rhythm & Timing';
+
+    var descInput = document.createElement('textarea');
+    descInput.value = cat ? cat.description : '';
+    descInput.placeholder = 'e.g. Rhythmic processing, sequencing, and timing.';
+
+    var iconRow = document.createElement('div');
+    iconRow.className = 'icon-select-row';
+    var iconPreview = document.createElement('span');
+    iconPreview.innerHTML = DysmusiaResearch.iconSvg(cat ? cat.icon : 'note');
+    iconPreview.style.color = 'var(--purple)';
+    var iconSelect = document.createElement('select');
+    iconSelect.style.cssText = 'padding:9px 12px; border:1px solid var(--line); border-radius:8px; font-family:Inter,sans-serif; font-size:14px;';
+    ICON_NAMES.forEach(function (name) {
+      var opt = document.createElement('option');
+      opt.value = name; opt.textContent = name;
+      if (cat && cat.icon === name) opt.selected = true;
+      iconSelect.appendChild(opt);
+    });
+    iconSelect.addEventListener('change', function () {
+      iconPreview.innerHTML = DysmusiaResearch.iconSvg(iconSelect.value);
+    });
+    iconRow.appendChild(iconPreview);
+    iconRow.appendChild(iconSelect);
+
+    box.appendChild(field('Title', titleInput, 'e.g. Rhythm & Timing'));
+    box.appendChild(field('Description', descInput, 'e.g. Rhythmic processing, sequencing, and timing.'));
+    box.appendChild(field('Icon', iconRow));
+
+    var saveBtn = document.createElement('button');
+    saveBtn.type = 'button'; saveBtn.className = 'btn purple'; saveBtn.textContent = cat ? 'Save category' : 'Add category';
+    saveBtn.style.marginRight = '8px';
+    saveBtn.addEventListener('click', function () {
+      var title = titleInput.value.trim();
+      if (!title) {
+        document.getElementById('researchStatusText').textContent = 'Give the category a title before saving.';
+        return;
+      }
+      if (cat) {
+        cat.title = title;
+        cat.description = descInput.value.trim();
+        cat.icon = iconSelect.value;
+      } else {
+        var existingIds = researchContent.categories.map(function (c) { return c.id; });
+        var id = uniqueId(slugify(title), existingIds);
+        var maxOrder = researchContent.categories.reduce(function (m, c) { return Math.max(m, c.order || 0); }, 0);
+        researchContent.categories.push({
+          id: id, title: title, description: descInput.value.trim(),
+          icon: iconSelect.value, order: maxOrder + 1
+        });
+      }
+      openCategoryEditorId = null;
+      researchChanged();
+    });
+
+    var cancelBtn = document.createElement('button');
+    cancelBtn.type = 'button'; cancelBtn.className = 'btn ghost'; cancelBtn.textContent = 'Cancel';
+    cancelBtn.addEventListener('click', function () { openCategoryEditorId = null; renderCategoryList(); });
+
+    box.appendChild(saveBtn);
+    box.appendChild(cancelBtn);
+    return box;
+  }
+
+  function moveCategory(id, dir) {
+    var cats = sortedCats();
+    var idx = -1;
+    cats.forEach(function (c, i) { if (c.id === id) idx = i; });
+    var swapIdx = idx + dir;
+    if (idx === -1 || swapIdx < 0 || swapIdx >= cats.length) return;
+    var a = cats[idx], b = cats[swapIdx];
+    var tmp = a.order; a.order = b.order; b.order = tmp;
+    // if orders were equal/undefined, force distinct values
+    if (a.order === b.order) { a.order = swapIdx; b.order = idx; }
+    researchChanged();
+  }
+
+  document.getElementById('addCategoryBtn').addEventListener('click', function () {
+    openCategoryEditorId = 'NEW';
+    renderCategoryList();
+  });
+
+  // ---------------- Articles ----------------
+
+  var ARTICLE_REQUIRED_FIELDS = [
+    'title', 'headline', 'authors', 'year', 'publication', 'articleType',
+    'institution', 'city', 'country', 'researchLocation', 'latitude', 'longitude',
+    'whatTheyStudied', 'whatTheyFound', 'meaningForTeachers', 'limitations'
+  ];
+
+  function missingFieldCount(article) {
+    var n = 0;
+    ARTICLE_REQUIRED_FIELDS.forEach(function (f) {
+      var v = article[f];
+      if (v === undefined || v === null || v === '') n++;
+    });
+    if (!article.categories || !article.categories.length) n++;
+    return n;
+  }
+
+  function renderArticleList() {
+    var wrap = document.getElementById('articleList');
+    var query = document.getElementById('researchSearch').value.trim();
+    wrap.innerHTML = '';
+
+    researchContent.articles.forEach(function (art) {
+      var catTitles = (art.categories || []).map(function (id) {
+        var c = DysmusiaResearch.categoryById(researchContent, id);
+        return c ? c.title : id;
+      });
+      if (!matchesSearch([art.title, art.headline, art.authors, art.publication, art.institution, art.city, art.country, art.researchLocation, art.year, art.id].concat(catTitles), query)) return;
+
+      var card = document.createElement('div');
+      card.className = 'row-card';
+
+      var missing = missingFieldCount(art);
+      var head = document.createElement('div');
+      head.className = 'row-head';
+      head.innerHTML =
+        '<div class="row-title">' + DysmusiaResearch.escapeHtml(art.headline || art.title || '(untitled article)') +
+        '<div class="row-sub">' + DysmusiaResearch.escapeHtml([art.authors, art.year].filter(Boolean).join(' · ') || art.id) + '</div></div>' +
+        '<span class="badge ' + (missing ? 'badge-missing' : 'badge-complete') + '">' +
+        (missing ? missing + ' field' + (missing === 1 ? '' : 's') + ' missing' : 'Complete') + '</span>';
+
+      var actions = document.createElement('div');
+      actions.className = 'row-actions';
+
+      var editBtn = document.createElement('button');
+      editBtn.type = 'button'; editBtn.textContent = 'Edit';
+      editBtn.addEventListener('click', function () {
+        openArticleEditorId = (openArticleEditorId === art.id) ? null : art.id;
+        renderArticleList();
+      });
+
+      var delBtn = document.createElement('button');
+      delBtn.type = 'button'; delBtn.className = 'danger'; delBtn.textContent = 'Delete';
+      delBtn.addEventListener('click', function () {
+        pendingDelete = { kind: 'article', id: art.id };
+        renderArticleList();
+      });
+
+      actions.appendChild(editBtn);
+      actions.appendChild(delBtn);
+      head.appendChild(actions);
+      card.appendChild(head);
+
+      if (pendingDelete && pendingDelete.kind === 'article' && pendingDelete.id === art.id) {
+        var confirmBox = document.createElement('div');
+        confirmBox.className = 'confirm-delete';
+        confirmBox.innerHTML = '<span>Delete “' + DysmusiaResearch.escapeHtml(art.headline || art.title || art.id) + '”? This can’t be undone.</span>';
+        var yesBtn = document.createElement('button'); yesBtn.className = 'yes'; yesBtn.textContent = 'Delete article';
+        yesBtn.addEventListener('click', function () {
+          researchContent.articles = researchContent.articles.filter(function (a) { return a.id !== art.id; });
+          pendingDelete = null;
+          researchChanged();
+        });
+        var noBtn = document.createElement('button'); noBtn.className = 'no'; noBtn.textContent = 'Cancel';
+        noBtn.addEventListener('click', function () { pendingDelete = null; renderArticleList(); });
+        confirmBox.appendChild(yesBtn);
+        confirmBox.appendChild(noBtn);
+        card.appendChild(confirmBox);
+      }
+
+      if (openArticleEditorId === art.id) {
+        card.appendChild(buildArticleEditor(art));
+      }
+
+      wrap.appendChild(card);
+    });
+
+    if (openArticleEditorId === 'NEW') {
+      var newCard = document.createElement('div');
+      newCard.className = 'row-card';
+      newCard.appendChild(buildArticleEditor(null));
+      wrap.appendChild(newCard);
+    }
+  }
+
+  function buildArticleEditor(art) {
+    var box = document.createElement('div');
+    box.className = 'inline-editor';
+    var inputs = {};
+
+    function field(labelText, key, type, example) {
+      var f = document.createElement('div');
+      f.className = 'field';
+      var l = document.createElement('label');
+      l.textContent = labelText;
+      f.appendChild(l);
+      var input = document.createElement(type === 'textarea' ? 'textarea' : 'input');
+      if (type !== 'textarea') input.type = 'text';
+      input.value = art ? (art[key] || '') : '';
+      if (example) input.placeholder = example;
+      inputs[key] = input;
+      f.appendChild(input);
+      if (example) {
+        var ex = document.createElement('p');
+        ex.className = 'field-example';
+        ex.textContent = 'Example: ' + example;
+        f.appendChild(ex);
+      }
+      return f;
+    }
+
+    box.appendChild(field('Article title', 'title', 'text', 'A Case Study of Music and Text Dyslexia'));
+    box.appendChild(field('Plain-language headline', 'headline', 'text', 'Can someone have dyslexia for both music and text?'));
+    box.appendChild(field('Authors', 'authors', 'text', 'Sylvie Hébert, Renée Béland, Christine Beckett'));
+    box.appendChild(field('Year published', 'year', 'text', '2008'));
+    box.appendChild(field('Publication', 'publication', 'text', 'Music Perception, 25(4), 369–381'));
+    box.appendChild(field('Link to article', 'link', 'text', 'https://doi.org/10.1525/mp.2008.25.4.369'));
+    box.appendChild(field('Article type', 'articleType', 'text', 'Peer-Reviewed Empirical Research / Case Study'));
+    box.appendChild(field('Lead author’s institution', 'institution', 'text', 'Université de Montréal'));
+    box.appendChild(field('City', 'city', 'text', 'Montreal'));
+    box.appendChild(field('Country', 'country', 'text', 'Canada'));
+    box.appendChild(field('Research location', 'researchLocation', 'text', 'Canada'));
+
+    var latField = field('Latitude', 'latitude', 'text', '45.5017');
+    var lngField = field('Longitude', 'longitude', 'text', '-73.5673');
+    var lookupBtn = document.createElement('button');
+    lookupBtn.type = 'button'; lookupBtn.className = 'btn ghost'; lookupBtn.style.marginTop = '8px';
+    lookupBtn.textContent = 'Look up coordinates from city & country';
+    var lookupStatus = document.createElement('p');
+    lookupStatus.className = 'field-example';
+    lookupBtn.addEventListener('click', function () {
+      var cityVal = inputs.city.value.trim();
+      var countryVal = inputs.country.value.trim();
+      if (!cityVal && !countryVal) {
+        lookupStatus.textContent = 'Enter a city and/or country first.';
+        return;
+      }
+      lookupStatus.textContent = 'Looking up…';
+      var q = [cityVal, countryVal].filter(Boolean).join(', ');
+      fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' + encodeURIComponent(q))
+        .then(function (res) { return res.json(); })
+        .then(function (results) {
+          if (results && results[0]) {
+            inputs.latitude.value = Number(results[0].lat).toFixed(4);
+            inputs.longitude.value = Number(results[0].lon).toFixed(4);
+            lookupStatus.textContent = 'Found: ' + results[0].display_name + ' — double-check and correct if needed.';
+          } else {
+            lookupStatus.textContent = 'No match found — enter coordinates manually.';
+          }
+        })
+        .catch(function (err) {
+          lookupStatus.textContent = 'Lookup failed (' + err.message + ') — enter coordinates manually.';
+        });
+    });
+    latField.appendChild(lookupBtn);
+    latField.appendChild(lookupStatus);
+    box.appendChild(latField);
+    box.appendChild(lngField);
+
+    // Categories as checkboxes
+    var catField = document.createElement('div');
+    catField.className = 'field';
+    var catLabel = document.createElement('label');
+    catLabel.textContent = 'Categories';
+    catField.appendChild(catLabel);
+    var catGrid = document.createElement('div');
+    catGrid.className = 'checkbox-grid';
+    var catChecks = {};
+    sortedCats().forEach(function (cat) {
+      if (cat.id === 'all-research') return;
+      var row = document.createElement('label');
+      row.className = 'checkbox-row';
+      var cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.checked = art ? (art.categories || []).indexOf(cat.id) !== -1 : false;
+      catChecks[cat.id] = cb;
+      row.appendChild(cb);
+      row.appendChild(document.createTextNode(cat.title));
+      catGrid.appendChild(row);
+    });
+    catField.appendChild(catGrid);
+    box.appendChild(catField);
+
+    box.appendChild(field('What they studied', 'whatTheyStudied', 'textarea', 'Researchers recruited adults who called themselves tone-deaf…'));
+    box.appendChild(field('What they found', 'whatTheyFound', 'textarea', 'The group showed measurably poorer pitch discrimination…'));
+    box.appendChild(field('What it might mean for teachers', 'meaningForTeachers', 'textarea', 'A student’s difficulty can be real and specific, not a sign of low effort.'));
+    box.appendChild(field('Limitations', 'limitations', 'textarea', 'Estimates vary across studies depending on how “amusia” is measured.'));
+
+    var saveBtn = document.createElement('button');
+    saveBtn.type = 'button'; saveBtn.className = 'btn purple'; saveBtn.textContent = art ? 'Save article' : 'Add article';
+    saveBtn.style.marginRight = '8px'; saveBtn.style.marginTop = '8px';
+    saveBtn.addEventListener('click', function () {
+      var headline = inputs.headline.value.trim();
+      if (!headline) {
+        document.getElementById('researchStatusText').textContent = 'Give the article a plain-language headline before saving.';
+        return;
+      }
+      var checkedCategories = Object.keys(catChecks).filter(function (id) { return catChecks[id].checked; });
+      var formValues = {
+        title: inputs.title.value.trim(),
+        headline: headline,
+        authors: inputs.authors.value.trim(),
+        year: inputs.year.value.trim(),
+        publication: inputs.publication.value.trim(),
+        link: inputs.link.value.trim(),
+        articleType: inputs.articleType.value.trim(),
+        institution: inputs.institution.value.trim(),
+        city: inputs.city.value.trim(),
+        country: inputs.country.value.trim(),
+        researchLocation: inputs.researchLocation.value.trim(),
+        latitude: inputs.latitude.value.trim() === '' ? null : Number(inputs.latitude.value.trim()),
+        longitude: inputs.longitude.value.trim() === '' ? null : Number(inputs.longitude.value.trim()),
+        categories: checkedCategories,
+        whatTheyStudied: inputs.whatTheyStudied.value.trim(),
+        whatTheyFound: inputs.whatTheyFound.value.trim(),
+        meaningForTeachers: inputs.meaningForTeachers.value.trim(),
+        limitations: inputs.limitations.value.trim()
+      };
+      if (art) {
+        // Merge onto the existing object so any fields this form doesn't manage
+        // (e.g. a legacy studiedLabel/foundLabel override) survive the save.
+        Object.assign(art, formValues);
+      } else {
+        var existingIds = researchContent.articles.map(function (a) { return a.id; });
+        var baseId = slugify(formValues.authors ? formValues.authors.split(',')[0] + '-' + (formValues.year || headline) : headline);
+        formValues.id = uniqueId(baseId, existingIds);
+        researchContent.articles.unshift(formValues);
+      }
+      openArticleEditorId = null;
+      researchChanged();
+    });
+
+    var cancelBtn = document.createElement('button');
+    cancelBtn.type = 'button'; cancelBtn.className = 'btn ghost'; cancelBtn.style.marginTop = '8px';
+    cancelBtn.textContent = 'Cancel';
+    cancelBtn.addEventListener('click', function () { openArticleEditorId = null; renderArticleList(); });
+
+    box.appendChild(saveBtn);
+    box.appendChild(cancelBtn);
+    return box;
+  }
+
+  document.getElementById('addArticleBtn').addEventListener('click', function () {
+    openArticleEditorId = 'NEW';
+    renderArticleList();
+  });
+
+  document.getElementById('researchSearch').addEventListener('input', function () {
+    renderCategoryList();
+    renderArticleList();
+  });
+
+  // ---------------- Publish / download (research.json) ----------------
+
+  function publishResearchToGithub() {
+    var owner = document.getElementById('ghOwner').value.trim();
+    var repo = document.getElementById('ghRepo').value.trim();
+    var branch = document.getElementById('ghBranch').value.trim() || 'main';
+    var path = document.getElementById('ghResearchPath').value.trim() || 'research.json';
+    var token = document.getElementById('ghToken').value.trim();
+
+    if (!owner || !repo || !token) {
+      document.getElementById('researchStatusText').textContent = 'Fill in owner, repo, and token in the GitHub connection fieldset above first';
+      return;
+    }
+
+    saveGhSettings();
+
+    var apiUrl = 'https://api.github.com/repos/' + owner + '/' + repo + '/contents/' + path;
+    var headers = {
+      'Authorization': 'Bearer ' + token,
+      'Accept': 'application/vnd.github+json'
+    };
+
+    document.getElementById('researchStatusText').textContent = 'Publishing…';
+    document.getElementById('publishResearchBtn').disabled = true;
+
+    fetch(apiUrl + '?ref=' + encodeURIComponent(branch), { headers: headers })
+      .then(function (res) {
+        if (!res.ok) throw new Error('Could not read current file (status ' + res.status + '). Check owner/repo/path/token.');
+        return res.json();
+      })
+      .then(function (fileData) {
+        return fetch(apiUrl, {
+          method: 'PUT',
+          headers: Object.assign({ 'Content-Type': 'application/json' }, headers),
+          body: JSON.stringify({
+            message: 'Update research content via admin',
+            content: toBase64Utf8(JSON.stringify(researchContent, null, 2)),
+            sha: fileData.sha,
+            branch: branch
+          })
+        });
+      })
+      .then(function (res) {
+        if (!res.ok) return res.json().then(function (data) { throw new Error(data.message || 'Publish failed'); });
+        localStorage.removeItem('dysmusia_preview_research');
+        document.getElementById('researchStatusText').textContent = 'Published — live on Vercel in about a minute';
+      })
+      .catch(function (err) {
+        console.error(err);
+        document.getElementById('researchStatusText').textContent = 'Error: ' + err.message;
+      })
+      .finally(function () {
+        document.getElementById('publishResearchBtn').disabled = false;
+      });
+  }
+
+  document.getElementById('publishResearchBtn').addEventListener('click', publishResearchToGithub);
+
+  document.getElementById('downloadResearchBtn').addEventListener('click', function () {
+    var blob = new Blob([JSON.stringify(researchContent, null, 2)], { type: 'application/json' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'research.json';
+    a.click();
+    URL.revokeObjectURL(url);
+    document.getElementById('researchStatusText').textContent = 'Downloaded — now replace research.json in your repo';
+  });
+
 </script>
 </body>
 </html>
