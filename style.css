@@ -332,6 +332,62 @@ a:focus-visible, button:focus-visible, input:focus-visible{
   outline:2px solid var(--purple); outline-offset:2px;
 }
 
+/* ============ TOPIC GRID (research.html) ============ */
+.topic-card{
+  display:flex; align-items:flex-start; gap:16px; text-decoration:none; color:var(--ink);
+  transition:transform .15s ease, box-shadow .15s ease;
+}
+.topic-card:hover{transform:translateY(-2px); box-shadow:0 10px 24px rgba(34,31,42,0.08);}
+.topic-icon{color:var(--purple); flex-shrink:0; margin-top:2px;}
+.topic-card-body{flex:1;}
+.topic-card h3{font-size:17px; font-weight:600; margin-bottom:8px;}
+.topic-card p{font-size:13.5px; color:var(--ink-soft); line-height:1.55; margin:0 0 12px;}
+.topic-card .arrow{font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:var(--purple);}
+.explore-band{padding:12px 0 48px;}
+.explore-band-inner{
+  display:flex; flex-wrap:wrap; gap:20px;
+}
+.explore-link-card{
+  flex:1 1 260px; background:var(--paper-card); border:1px solid var(--line); border-radius:14px;
+  padding:26px 24px; text-decoration:none; color:var(--ink); display:flex; align-items:center; gap:16px;
+  transition:transform .15s ease, box-shadow .15s ease;
+}
+.explore-link-card:hover{transform:translateY(-2px); box-shadow:0 10px 24px rgba(34,31,42,0.08);}
+.explore-link-card .topic-icon{color:var(--gold);}
+.explore-link-card h3{font-size:16px; font-weight:600; margin-bottom:4px;}
+.explore-link-card p{font-size:13px; color:var(--ink-soft); margin:0;}
+
+/* ============ ARTICLE META BLOCK (research-summaries.html) ============ */
+.article-meta{
+  margin-top:20px; padding-top:18px; border-top:1px dashed var(--line);
+  font-size:13px; color:var(--ink-soft); line-height:1.9;
+}
+.article-meta .row{display:flex; gap:8px; flex-wrap:wrap;}
+.article-meta .k{font-family:'IBM Plex Mono',monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:0.06em; color:var(--gold); min-width:150px;}
+.article-meta a{color:var(--purple); text-decoration:none; border-bottom:1px solid var(--purple);}
+.topic-heading-row{display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:12px; margin-bottom:8px;}
+.back-link{font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:var(--ink-soft); text-decoration:none; border-bottom:1px solid var(--line); padding-bottom:2px;}
+.back-link:hover{color:var(--purple); border-color:var(--purple);}
+.empty-note{background:var(--paper-card); border:1px solid var(--line); border-radius:14px; padding:28px; color:var(--ink-soft); font-size:14.5px;}
+
+/* ============ TIMELINE (research-timeline.html) ============ */
+.decade-group{margin-bottom:40px;}
+.decade-label{
+  font-family:'IBM Plex Mono',monospace; font-size:13px; font-weight:600; color:var(--purple);
+  text-transform:uppercase; letter-spacing:0.08em; margin-bottom:4px; display:block;
+}
+
+/* ============ MAP (research-map.html) ============ */
+#research-map{height:480px; border-radius:16px; border:1px solid var(--line); margin-bottom:12px;}
+.map-attribution-note{font-size:12px; color:var(--ink-soft); margin-bottom:32px;}
+.country-list{display:grid; grid-template-columns:repeat(2,1fr); gap:28px;}
+.country-group h4{font-size:14.5px; font-weight:600; margin-bottom:10px; color:var(--ink);}
+.country-group ul{list-style:none; padding:0; margin:0; font-size:13.5px; color:var(--ink-soft); line-height:1.7;}
+.country-group li{margin-bottom:6px;}
+.country-group a{color:var(--purple); text-decoration:none; border-bottom:1px solid var(--purple);}
+.leaflet-popup-content{font-family:'Inter',sans-serif; font-size:13px; line-height:1.5;}
+.leaflet-popup-content a{color:var(--purple);}
+
 /* ============ RESPONSIVE ============ */
 @media (max-width: 900px){
   .u-grid, .recog-row, .ways-row, .recog-list{grid-template-columns:repeat(2,1fr);}
@@ -341,8 +397,10 @@ a:focus-visible, button:focus-visible, input:focus-visible{
   .sense-block{grid-template-columns:1fr;}
   .study-grid{grid-template-columns:1fr;}
   .tl-item{grid-template-columns:70px 1fr;}
+  .country-list{grid-template-columns:1fr;}
 }
 @media (max-width: 560px){
   .u-grid, .recog-row, .ways-row, .recog-list{grid-template-columns:1fr;}
   .footer-grid{grid-template-columns:1fr;}
+  .explore-link-card{flex:1 1 100%;}
 }

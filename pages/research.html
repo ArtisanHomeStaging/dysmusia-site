@@ -36,6 +36,8 @@
         <div class="dropdown">
           <a href="research.html">Research Articles<span class="sub">The primary literature</span></a>
           <a href="research-summaries.html">Research Summaries<span class="sub">Plain-language breakdowns</span></a>
+          <a href="research-timeline.html">Research Timeline<span class="sub">Studies by year</span></a>
+          <a href="research-map.html">Research Map<span class="sub">Studies by location</span></a>
           <a href="history.html">History<span class="sub">How the field got here</span></a>
         </div>
       </div>
@@ -64,15 +66,39 @@
   </div>
 </div>
 <section>
-  <div class="wrap prose">
-    <p>Research specifically on music-reading difficulty is thin compared to the literature on dyslexia, but a real, if scattered, body of work exists — spanning neuroscience, music education, and case-study reports from specialists working directly with students. A few frequently cited threads:</p>
-    <ul>
-      <li>Ayotte and Peretz's work at the University of Montreal on congenital amusia, which helped establish that people who consider themselves "tone deaf" can show measurable, consistent deficits in pitch discrimination.</li>
-      <li>Neil Gordon's original 2000 proposal of "musical dyslexia," drawing a direct parallel to dyslexia and dyscalculia research.</li>
-      <li>Case-study and survey work from music-and-dyslexia specialists, including Dr. Elizabeth Morrow's survey of string teachers on the prevalence of notation-reading difficulty in their studios.</li>
-      <li>Margaret Hubicki's writing on multisensory notation teaching, along with the collected case studies and research papers gathered in <em>Music and Dyslexia</em> (T. R. Miles &amp; John Westcombe, eds.).</li>
-    </ul>
-    <p>For accessible summaries of specific findings, see <a href="research-summaries.html" style="color:var(--purple); text-decoration:none; border-bottom:1px solid var(--purple);">Research Summaries</a>. This page will grow as a running bibliography as more sources are added.</p>
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Explore by topic</h2>
+    </div>
+    <div class="card-grid cols-2" id="topicGrid"></div>
+  </div>
+</section>
+<section class="explore-band">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Explore by timeline</h2>
+    </div>
+    <div class="explore-band-inner" style="margin-bottom:40px;">
+      <a class="explore-link-card" href="research-timeline.html">
+        <svg class="topic-icon" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 12h16M4 6h16M4 18h10" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+        <div>
+          <h3>Research Timeline</h3>
+          <p>Browse studies by year, grouped by decade.</p>
+        </div>
+      </a>
+    </div>
+    <div class="section-head">
+      <h2>Explore by location</h2>
+    </div>
+    <div class="explore-band-inner">
+      <a class="explore-link-card" href="research-map.html">
+        <svg class="topic-icon" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.4" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
+        <div>
+          <h3>Research Map</h3>
+          <p>See where this research was conducted, pinned by institution.</p>
+        </div>
+      </a>
+    </div>
   </div>
 </section>
 <footer>
@@ -95,6 +121,8 @@
         <a href="activities.html">Activities</a>
         <a href="research.html">Research Articles</a>
         <a href="research-summaries.html">Research Summaries</a>
+        <a href="research-timeline.html">Research Timeline</a>
+        <a href="research-map.html">Research Map</a>
         <a href="history.html">History</a>
       </div>
       <div class="footer-col">
@@ -114,6 +142,25 @@
     </div>
   </div>
 </footer>
+<script src="../research-loader.js"></script>
+<script>
+  DysmusiaResearch.load().then(function (data) {
+    var grid = document.getElementById('topicGrid');
+    DysmusiaResearch.sortedCategories(data).forEach(function (cat) {
+      var href = cat.id === 'all-research'
+        ? 'research-summaries.html'
+        : 'research-summaries.html?topic=' + encodeURIComponent(cat.id);
+      var a = document.createElement('a');
+      a.className = 'topic-card card';
+      a.href = href;
+      a.innerHTML = DysmusiaResearch.iconSvg(cat.icon) +
+        '<div class="topic-card-body"><h3>' + DysmusiaResearch.escapeHtml(cat.title) + '</h3>' +
+        '<p>' + DysmusiaResearch.escapeHtml(cat.description) + '</p>' +
+        '<span class="arrow">Explore →</span></div>';
+      grid.appendChild(a);
+    });
+  });
+</script>
 <script src="../site.js"></script>
 </body>
 </html>
