@@ -186,6 +186,14 @@ section.start, section.recog, section.ways, section.research-band{padding:64px 0
 .card .pill-link{display:inline-flex;}
 .card a{color:var(--purple); text-decoration:none; border-bottom:1px solid var(--purple);}
 section > .wrap > .card-grid{margin-top:0;}
+.topic-filter-row{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 28px;}
+.topic-filter-btn{
+  font-family:'Inter',sans-serif; font-size:13px; font-weight:600; padding:8px 16px; border-radius:999px;
+  border:1px solid var(--line); background:#fff; color:var(--ink-soft); cursor:pointer;
+}
+.topic-filter-btn:hover{border-color:var(--purple); color:var(--ink);}
+.topic-filter-btn.active{background:var(--purple); border-color:var(--purple); color:#fff;}
+.card .book-access-note{font-size:12px; color:var(--ink-soft); margin:-8px 0 14px;}
 section .wrap{padding-top:8px;}
 
 /* ============ RECOGNITION ============ */
@@ -270,6 +278,12 @@ section .wrap{padding-top:8px;}
   background:#fff; border:1px solid var(--line); border-radius:16px; padding:32px; margin-bottom:20px;
 }
 .study-card .eyebrow{color:var(--purple);}
+.card-top-row{display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; margin-bottom:14px;}
+.card-top-row .eyebrow{margin:0;}
+.card-type-label{
+  font-family:'IBM Plex Mono',monospace; font-size:10px; text-transform:uppercase; letter-spacing:0.06em;
+  padding:3px 10px; border-radius:999px; border:1px solid var(--line); color:var(--ink-soft); white-space:nowrap; flex-shrink:0;
+}
 .study-card h3{font-size:19px; font-weight:600; margin:8px 0 22px;}
 .study-card .title-translation{font-size:13px; font-style:italic; color:var(--ink-soft); margin:-14px 0 22px;}
 .study-grid{display:grid; grid-template-columns:1fr 1fr; gap:20px 28px;}
@@ -284,6 +298,15 @@ section .wrap{padding-top:8px;}
   color:var(--purple); text-decoration:none; border-bottom:1px solid var(--purple);
 }
 .study-card .access-note{display:block; margin-top:6px; font-size:12px; color:var(--ink-soft);}
+.books-on-topic{
+  margin-top:8px; padding:28px 32px; background:var(--paper-card); border:1px solid var(--line); border-radius:16px;
+}
+.books-on-topic h3{font-size:16px; font-weight:600; margin:0 0 14px;}
+.books-on-topic ul{list-style:none; padding:0; margin:0 0 18px;}
+.books-on-topic li{margin-bottom:8px; font-size:14.5px;}
+.books-on-topic li a{color:var(--purple); text-decoration:none; border-bottom:1px solid var(--purple);}
+.books-on-topic .books-section-extra{margin:14px 0 0; font-size:13.5px;}
+.books-on-topic .books-section-extra a{color:var(--gold); text-decoration:none; border-bottom:1px solid var(--gold);}
 
 /* ============ RESEARCH BAND (landing page) ============ */
 .research-card{
@@ -322,7 +345,7 @@ section .wrap{padding-top:8px;}
 
 /* ============ FOOTER ============ */
 footer{background:var(--paper); border-top:1px solid var(--line); padding:56px 0 26px;}
-.footer-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr 1fr; gap:32px; padding-bottom:36px;}
+.footer-grid{display:grid; grid-template-columns:1.3fr repeat(5, 0.85fr); gap:28px; padding-bottom:36px;}
 .footer-col p{font-size:13px; line-height:1.6; color:var(--ink-soft); max-width:30ch;}
 .footer-col h4{
   font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase;
@@ -370,11 +393,7 @@ a:focus-visible, button:focus-visible, input:focus-visible{
 .empty-note{background:var(--paper-card); border:1px solid var(--line); border-radius:14px; padding:28px; color:var(--ink-soft); font-size:14.5px;}
 
 /* ============ TIMELINE (research-timeline.html) ============ */
-.decade-group{margin-bottom:40px;}
-.decade-label{
-  font-family:'IBM Plex Mono',monospace; font-size:13px; font-weight:600; color:var(--purple);
-  text-transform:uppercase; letter-spacing:0.08em; margin-bottom:4px; display:block;
-}
+.tl-item .tl-authors{font-size:13px; margin-top:4px; color:var(--ink-soft);}
 
 /* ============ MAP (research-map.html) ============ */
 #research-map{height:480px; border-radius:16px; border:1px solid var(--line); margin-bottom:12px;}
