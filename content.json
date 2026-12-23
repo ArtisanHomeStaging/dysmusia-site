@@ -65,7 +65,7 @@
     "links": [
       { "label": "Plain-language summaries", "href": "pages/research-summaries.html" },
       { "label": "Primary literature", "href": "pages/research.html" },
-      { "label": "How the field got here", "href": "pages/history.html" }
+      { "label": "How the field got here", "href": "pages/research-timeline.html" }
     ]
   },
   "capture": {

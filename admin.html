@@ -192,7 +192,7 @@
     </fieldset>
 
     <div class="field" style="max-width:420px; margin:0 0 28px;">
-      <label for="researchSearch">Search categories and articles</label>
+      <label for="researchSearch">Search categories, articles, books, guides &amp; milestones</label>
       <input type="text" id="researchSearch" placeholder="e.g. H&eacute;bert, rhythm, Montreal&hellip;">
     </div>
 
@@ -206,6 +206,25 @@
       <legend>Articles</legend>
       <div id="articleList"></div>
       <button class="btn ghost" type="button" id="addArticleBtn" style="margin-top:8px;">+ Add article</button>
+    </fieldset>
+
+    <fieldset>
+      <legend>Books</legend>
+      <div id="bookList"></div>
+      <button class="btn ghost" type="button" id="addBookBtn" style="margin-top:8px;">+ Add another book</button>
+    </fieldset>
+
+    <fieldset>
+      <legend>Teacher Guides</legend>
+      <div id="guideList"></div>
+      <button class="btn ghost" type="button" id="addGuideBtn" style="margin-top:8px;">+ Add guide</button>
+    </fieldset>
+
+    <fieldset>
+      <legend>Timeline Milestones</legend>
+      <p style="font-size:12px; color:var(--ink-soft); margin:0 0 14px; line-height:1.6;">Standalone timeline entries not tied to a specific article or book (historical events, etc.).</p>
+      <div id="milestoneList"></div>
+      <button class="btn ghost" type="button" id="addMilestoneBtn" style="margin-top:8px;">+ Add milestone</button>
     </fieldset>
   </div>
 </div>
@@ -374,8 +393,7 @@
 
   var PAGES = [
     { id: 'home', label: 'Landing Page', schema: SCHEMA_HOME, previewUrl: 'index.html' },
-    { id: 'multisensory', label: 'Multisensory Learning', schema: SCHEMA_MULTI, previewUrl: 'pages/multisensory-learning.html' },
-    { id: 'history', label: 'History', schema: SCHEMA_HISTORY, previewUrl: 'pages/history.html' }
+    { id: 'multisensory', label: 'Multisensory Learning', schema: SCHEMA_MULTI, previewUrl: 'pages/multisensory-learning.html' }
   ];
   var currentPageId = PAGES[0].id;
 
@@ -608,8 +626,14 @@
         researchContent = data;
         researchContent.categories = researchContent.categories || [];
         researchContent.articles = researchContent.articles || [];
+        researchContent.books = researchContent.books || [];
+        researchContent.guides = researchContent.guides || [];
+        researchContent.milestones = researchContent.milestones || [];
         renderCategoryList();
         renderArticleList();
+        renderBookList();
+        renderGuideList();
+        renderMilestoneList();
         document.getElementById('researchStatusText').textContent = 'Loaded research.json';
       })
       .catch(function (err) {
@@ -627,6 +651,9 @@
     saveResearchPreviewDraft();
     renderCategoryList();
     renderArticleList();
+    renderBookList();
+    renderGuideList();
+    renderMilestoneList();
   }
 
   function matchesSearch(haystackParts, query) {
@@ -844,7 +871,7 @@
   var ARTICLE_REQUIRED_FIELDS = [
     'title', 'headline', 'authors', 'year', 'publication', 'articleType',
     'institution', 'city', 'country', 'researchLocation', 'latitude', 'longitude',
-    'whatTheyStudied', 'whatTheyFound', 'meaningForTeachers', 'limitations', 'accessNote'
+    'whatTheyStudied', 'whatTheyFound', 'meaningForTeachers', 'limitations', 'accessNote', 'timelineSentence'
   ];
 
   function missingFieldCount(article) {
@@ -962,6 +989,28 @@
     }
 
     box.appendChild(field('Article title', 'title', 'text', 'A Case Study of Music and Text Dyslexia'));
+
+    var cardLabelField = document.createElement('div');
+    cardLabelField.className = 'field';
+    var cardLabelLabelEl = document.createElement('label');
+    cardLabelLabelEl.textContent = 'Card label (sets the badge shown on the card, and its first two section headings)';
+    cardLabelField.appendChild(cardLabelLabelEl);
+    var cardLabelSelect = document.createElement('select');
+    cardLabelSelect.style.cssText = 'padding:9px 12px; border:1px solid var(--line); border-radius:8px; font-family:Inter,sans-serif; font-size:14px; width:100%;';
+    ['Research study', 'Article or commentary'].forEach(function (opt) {
+      var o = document.createElement('option');
+      o.value = opt; o.textContent = opt;
+      if (art && art.cardLabel === opt) o.selected = true;
+      cardLabelSelect.appendChild(o);
+    });
+    inputs.cardLabel = cardLabelSelect;
+    cardLabelField.appendChild(cardLabelSelect);
+    var cardLabelNote = document.createElement('p');
+    cardLabelNote.className = 'field-example';
+    cardLabelNote.textContent = '"Article or commentary" cards show "What it\'s about" / "Main points" instead of "What they studied" / "What they found" below.';
+    cardLabelField.appendChild(cardLabelNote);
+    box.appendChild(cardLabelField);
+
     box.appendChild(field('English title (only if the title above is in another language; shown smaller, under the title)', 'titleTranslation', 'text', 'Dyslexia and Music: Exploratory Research Among Experienced Musicians With and Without Dyslexia'));
     box.appendChild(field('Plain-language headline', 'headline', 'text', 'Can someone have dyslexia for both music and text?'));
     box.appendChild(field('Authors', 'authors', 'text', 'Sylvie Hébert, Renée Béland, Christine Beckett'));
@@ -970,6 +1019,7 @@
     box.appendChild(field('Link to article', 'link', 'text', 'https://doi.org/10.1525/mp.2008.25.4.369'));
     box.appendChild(field('Access note (shown under the "Read the original article" link)', 'accessNote', 'text', 'Free to read'));
     box.appendChild(field('Article type', 'articleType', 'text', 'Peer-Reviewed Empirical Research / Case Study'));
+    box.appendChild(field('Timeline sentence (one line, shown on the Research Timeline)', 'timelineSentence', 'text', 'A case study of a music student who may have dyslexia for both music and text.'));
     box.appendChild(field('Lead author’s institution', 'institution', 'text', 'Université de Montréal'));
     box.appendChild(field('City', 'city', 'text', 'Montreal'));
     box.appendChild(field('Country', 'country', 'text', 'Canada'));
@@ -1067,6 +1117,10 @@
         latitude: inputs.latitude.value.trim() === '' ? null : Number(inputs.latitude.value.trim()),
         longitude: inputs.longitude.value.trim() === '' ? null : Number(inputs.longitude.value.trim()),
         categories: checkedCategories,
+        cardLabel: inputs.cardLabel.value,
+        studiedLabel: inputs.cardLabel.value === 'Article or commentary' ? "What it's about" : '',
+        foundLabel: inputs.cardLabel.value === 'Article or commentary' ? 'Main points' : '',
+        timelineSentence: inputs.timelineSentence.value.trim(),
         whatTheyStudied: inputs.whatTheyStudied.value.trim(),
         whatTheyFound: inputs.whatTheyFound.value.trim(),
         meaningForTeachers: inputs.meaningForTeachers.value.trim(),
@@ -1104,6 +1158,529 @@
   document.getElementById('researchSearch').addEventListener('input', function () {
     renderCategoryList();
     renderArticleList();
+    renderBookList();
+    renderGuideList();
+    renderMilestoneList();
+  });
+
+
+  // ---------------- Books ----------------
+
+  var openBookEditorId = null; // book id, or 'NEW'
+
+  function sortedBooksAlpha() {
+    return researchContent.books.slice().sort(function (a, b) { return (a.title || '').localeCompare(b.title || ''); });
+  }
+
+  function renderBookList() {
+    var wrap = document.getElementById('bookList');
+    var query = document.getElementById('researchSearch').value.trim();
+    wrap.innerHTML = '';
+
+    sortedBooksAlpha().forEach(function (book) {
+      var catTitles = (book.categories || []).map(function (id) {
+        var c = DysmusiaResearch.categoryById(researchContent, id);
+        return c ? c.title : id;
+      });
+      if (!matchesSearch([book.title, book.authors, book.publisher, book.year, book.id].concat(catTitles), query)) return;
+
+      var card = document.createElement('div');
+      card.className = 'row-card';
+
+      var head = document.createElement('div');
+      head.className = 'row-head';
+      head.innerHTML =
+        '<div class="row-title">' + DysmusiaResearch.escapeHtml(book.title || '(untitled book)') +
+        '<div class="row-sub">' + DysmusiaResearch.escapeHtml([book.authors, book.year].filter(Boolean).join(' · ') || book.id) + '</div></div>';
+
+      var actions = document.createElement('div');
+      actions.className = 'row-actions';
+
+      var editBtn = document.createElement('button');
+      editBtn.type = 'button'; editBtn.textContent = 'Edit';
+      editBtn.addEventListener('click', function () {
+        openBookEditorId = (openBookEditorId === book.id) ? null : book.id;
+        renderBookList();
+      });
+
+      var delBtn = document.createElement('button');
+      delBtn.type = 'button'; delBtn.className = 'danger'; delBtn.textContent = 'Delete';
+      delBtn.addEventListener('click', function () {
+        pendingDelete = { kind: 'book', id: book.id };
+        renderBookList();
+      });
+
+      actions.appendChild(editBtn);
+      actions.appendChild(delBtn);
+      head.appendChild(actions);
+      card.appendChild(head);
+
+      if (pendingDelete && pendingDelete.kind === 'book' && pendingDelete.id === book.id) {
+        var confirmBox = document.createElement('div');
+        confirmBox.className = 'confirm-delete';
+        confirmBox.innerHTML = '<span>Delete “' + DysmusiaResearch.escapeHtml(book.title) + '”? This can’t be undone.</span>';
+        var yesBtn = document.createElement('button'); yesBtn.className = 'yes'; yesBtn.textContent = 'Delete book';
+        yesBtn.addEventListener('click', function () {
+          researchContent.books = researchContent.books.filter(function (b) { return b.id !== book.id; });
+          pendingDelete = null;
+          researchChanged();
+        });
+        var noBtn = document.createElement('button'); noBtn.className = 'no'; noBtn.textContent = 'Cancel';
+        noBtn.addEventListener('click', function () { pendingDelete = null; renderBookList(); });
+        confirmBox.appendChild(yesBtn);
+        confirmBox.appendChild(noBtn);
+        card.appendChild(confirmBox);
+      }
+
+      if (openBookEditorId === book.id) {
+        card.appendChild(buildBookEditor(book));
+      }
+
+      wrap.appendChild(card);
+    });
+
+    if (openBookEditorId === 'NEW') {
+      var newCard = document.createElement('div');
+      newCard.className = 'row-card';
+      newCard.appendChild(buildBookEditor(null));
+      wrap.appendChild(newCard);
+    }
+  }
+
+  function buildBookEditor(book) {
+    var box = document.createElement('div');
+    box.className = 'inline-editor';
+    var inputs = {};
+
+    function field(labelText, key, type, example) {
+      var f = document.createElement('div');
+      f.className = 'field';
+      var l = document.createElement('label');
+      l.textContent = labelText;
+      f.appendChild(l);
+      var input = document.createElement(type === 'textarea' ? 'textarea' : 'input');
+      if (type !== 'textarea') input.type = 'text';
+      input.value = book ? (book[key] || '') : '';
+      if (example) input.placeholder = example;
+      inputs[key] = input;
+      f.appendChild(input);
+      if (example) {
+        var ex = document.createElement('p');
+        ex.className = 'field-example';
+        ex.textContent = 'Example: ' + example;
+        f.appendChild(ex);
+      }
+      return f;
+    }
+
+    box.appendChild(field('Title', 'title', 'text', 'Music and Dyslexia: Opening New Doors'));
+
+    var authorsLabelField = document.createElement('div');
+    authorsLabelField.className = 'field';
+    var alLabelEl = document.createElement('label');
+    alLabelEl.textContent = 'Authors label';
+    authorsLabelField.appendChild(alLabelEl);
+    var alSelect = document.createElement('select');
+    alSelect.style.cssText = 'padding:9px 12px; border:1px solid var(--line); border-radius:8px; font-family:Inter,sans-serif; font-size:14px; width:100%;';
+    ['Authors', 'Author', 'Editors'].forEach(function (opt) {
+      var o = document.createElement('option');
+      o.value = opt; o.textContent = opt;
+      if (book && book.authorsLabel === opt) o.selected = true;
+      alSelect.appendChild(o);
+    });
+    inputs.authorsLabel = alSelect;
+    authorsLabelField.appendChild(alSelect);
+    box.appendChild(authorsLabelField);
+
+    box.appendChild(field('Authors / editors', 'authors', 'text', 'T. R. Miles & John Westcombe (eds.)'));
+    box.appendChild(field('Publisher', 'publisher', 'text', 'Whurr'));
+    box.appendChild(field('Year published', 'year', 'text', '2001'));
+    box.appendChild(field('Eyebrow tag (small label above the title)', 'eyebrow', 'text', 'Edited volume · Case studies & research'));
+    box.appendChild(field('Useful for', 'usefulFor', 'text', 'teachers and specialists wanting the closest thing to a field reference'));
+    box.appendChild(field('Focus', 'focus', 'textarea', 'a collected volume of case studies and research papers'));
+    box.appendChild(field("Why it's here", 'whyHere', 'textarea', "it's one of the few book-length treatments dedicated specifically to music and dyslexia"));
+    box.appendChild(field('Link', 'link', 'text', 'https://www.amazon.com/Music-Dyslexia-Opening-New-Doors/dp/1861562055'));
+    box.appendChild(field('Access note (optional)', 'accessNote', 'text', 'Free to read'));
+    box.appendChild(field('Timeline sentence (one line, shown on the Research Timeline)', 'timelineSentence', 'text', 'Case studies and research on musicians with dyslexia.'));
+
+    var catField = document.createElement('div');
+    catField.className = 'field';
+    var catLabel = document.createElement('label');
+    catLabel.textContent = 'Categories';
+    catField.appendChild(catLabel);
+    var catGrid = document.createElement('div');
+    catGrid.className = 'checkbox-grid';
+    var catChecks = {};
+    sortedCats().forEach(function (cat) {
+      if (cat.id === 'all-research') return;
+      var row = document.createElement('label');
+      row.className = 'checkbox-row';
+      var cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.checked = book ? (book.categories || []).indexOf(cat.id) !== -1 : false;
+      catChecks[cat.id] = cb;
+      row.appendChild(cb);
+      row.appendChild(document.createTextNode(cat.title));
+      catGrid.appendChild(row);
+    });
+    catField.appendChild(catGrid);
+    box.appendChild(catField);
+
+    var saveBtn = document.createElement('button');
+    saveBtn.type = 'button'; saveBtn.className = 'btn purple'; saveBtn.textContent = book ? 'Save book' : 'Add book';
+    saveBtn.style.marginRight = '8px'; saveBtn.style.marginTop = '8px';
+    saveBtn.addEventListener('click', function () {
+      var title = inputs.title.value.trim();
+      if (!title) {
+        document.getElementById('researchStatusText').textContent = 'Give the book a title before saving.';
+        return;
+      }
+      var checkedCategories = Object.keys(catChecks).filter(function (id) { return catChecks[id].checked; });
+      var formValues = {
+        title: title,
+        authorsLabel: inputs.authorsLabel.value,
+        authors: inputs.authors.value.trim(),
+        publisher: inputs.publisher.value.trim(),
+        year: inputs.year.value.trim(),
+        eyebrow: inputs.eyebrow.value.trim(),
+        usefulFor: inputs.usefulFor.value.trim(),
+        focus: inputs.focus.value.trim(),
+        whyHere: inputs.whyHere.value.trim(),
+        link: inputs.link.value.trim(),
+        accessNote: inputs.accessNote.value.trim(),
+        timelineSentence: inputs.timelineSentence.value.trim(),
+        categories: checkedCategories
+      };
+      if (book) {
+        Object.assign(book, formValues);
+      } else {
+        var existingIds = researchContent.books.map(function (b) { return b.id; });
+        var baseId = slugify(title);
+        formValues.id = uniqueId(baseId, existingIds);
+        researchContent.books.push(formValues);
+      }
+      openBookEditorId = null;
+      researchChanged();
+    });
+
+    var cancelBtn = document.createElement('button');
+    cancelBtn.type = 'button'; cancelBtn.className = 'btn ghost'; cancelBtn.style.marginTop = '8px';
+    cancelBtn.textContent = 'Cancel';
+    cancelBtn.addEventListener('click', function () { openBookEditorId = null; renderBookList(); });
+
+    box.appendChild(saveBtn);
+    box.appendChild(cancelBtn);
+    return box;
+  }
+
+  document.getElementById('addBookBtn').addEventListener('click', function () {
+    openBookEditorId = 'NEW';
+    renderBookList();
+  });
+
+  // ---------------- Teacher Guides ----------------
+
+  var openGuideEditorId = null;
+
+  function renderGuideList() {
+    var wrap = document.getElementById('guideList');
+    var query = document.getElementById('researchSearch').value.trim();
+    wrap.innerHTML = '';
+
+    researchContent.guides.forEach(function (guide) {
+      if (!matchesSearch([guide.title, guide.org, guide.year, guide.id], query)) return;
+
+      var card = document.createElement('div');
+      card.className = 'row-card';
+
+      var head = document.createElement('div');
+      head.className = 'row-head';
+      head.innerHTML =
+        '<div class="row-title">' + DysmusiaResearch.escapeHtml(guide.title || '(untitled guide)') +
+        '<div class="row-sub">' + DysmusiaResearch.escapeHtml([guide.org, guide.year].filter(Boolean).join(' · ') || guide.id) + '</div></div>';
+
+      var actions = document.createElement('div');
+      actions.className = 'row-actions';
+
+      var editBtn = document.createElement('button');
+      editBtn.type = 'button'; editBtn.textContent = 'Edit';
+      editBtn.addEventListener('click', function () {
+        openGuideEditorId = (openGuideEditorId === guide.id) ? null : guide.id;
+        renderGuideList();
+      });
+
+      var delBtn = document.createElement('button');
+      delBtn.type = 'button'; delBtn.className = 'danger'; delBtn.textContent = 'Delete';
+      delBtn.addEventListener('click', function () {
+        pendingDelete = { kind: 'guide', id: guide.id };
+        renderGuideList();
+      });
+
+      actions.appendChild(editBtn);
+      actions.appendChild(delBtn);
+      head.appendChild(actions);
+      card.appendChild(head);
+
+      if (pendingDelete && pendingDelete.kind === 'guide' && pendingDelete.id === guide.id) {
+        var confirmBox = document.createElement('div');
+        confirmBox.className = 'confirm-delete';
+        confirmBox.innerHTML = '<span>Delete “' + DysmusiaResearch.escapeHtml(guide.title) + '”? This can’t be undone.</span>';
+        var yesBtn = document.createElement('button'); yesBtn.className = 'yes'; yesBtn.textContent = 'Delete guide';
+        yesBtn.addEventListener('click', function () {
+          researchContent.guides = researchContent.guides.filter(function (g) { return g.id !== guide.id; });
+          pendingDelete = null;
+          researchChanged();
+        });
+        var noBtn = document.createElement('button'); noBtn.className = 'no'; noBtn.textContent = 'Cancel';
+        noBtn.addEventListener('click', function () { pendingDelete = null; renderGuideList(); });
+        confirmBox.appendChild(yesBtn);
+        confirmBox.appendChild(noBtn);
+        card.appendChild(confirmBox);
+      }
+
+      if (openGuideEditorId === guide.id) {
+        card.appendChild(buildGuideEditor(guide));
+      }
+
+      wrap.appendChild(card);
+    });
+
+    if (openGuideEditorId === 'NEW') {
+      var newCard = document.createElement('div');
+      newCard.className = 'row-card';
+      newCard.appendChild(buildGuideEditor(null));
+      wrap.appendChild(newCard);
+    }
+  }
+
+  function buildGuideEditor(guide) {
+    var box = document.createElement('div');
+    box.className = 'inline-editor';
+    var inputs = {};
+
+    function field(labelText, key, type, example) {
+      var f = document.createElement('div');
+      f.className = 'field';
+      var l = document.createElement('label');
+      l.textContent = labelText;
+      f.appendChild(l);
+      var input = document.createElement(type === 'textarea' ? 'textarea' : 'input');
+      if (type !== 'textarea') input.type = 'text';
+      input.value = guide ? (guide[key] || '') : '';
+      if (example) input.placeholder = example;
+      inputs[key] = input;
+      f.appendChild(input);
+      if (example) {
+        var ex = document.createElement('p');
+        ex.className = 'field-example';
+        ex.textContent = 'Example: ' + example;
+        f.appendChild(ex);
+      }
+      return f;
+    }
+
+    box.appendChild(field('Title', 'title', 'text', 'Music and Inclusive Teaching'));
+    box.appendChild(field('Publisher / organization', 'org', 'text', 'British Dyslexia Association Music Committee'));
+    box.appendChild(field('Year', 'year', 'text', 'c. 2012'));
+    box.appendChild(field('Link', 'link', 'text', 'https://musicteachers.co.uk/media/information-british-dyslexia-association-music-committee.pdf'));
+    box.appendChild(field('Access note', 'accessNote', 'text', 'Free to read (PDF)'));
+    box.appendChild(field('Description', 'description', 'textarea', 'Signs of dyslexia, common difficulties, and teaching strategies for music teachers.'));
+    box.appendChild(field('Out-of-date note (optional)', 'outOfDateNote', 'text', 'Exam and contact details may be out of date.'));
+
+    var saveBtn = document.createElement('button');
+    saveBtn.type = 'button'; saveBtn.className = 'btn purple'; saveBtn.textContent = guide ? 'Save guide' : 'Add guide';
+    saveBtn.style.marginRight = '8px'; saveBtn.style.marginTop = '8px';
+    saveBtn.addEventListener('click', function () {
+      var title = inputs.title.value.trim();
+      if (!title) {
+        document.getElementById('researchStatusText').textContent = 'Give the guide a title before saving.';
+        return;
+      }
+      var formValues = {
+        title: title,
+        org: inputs.org.value.trim(),
+        year: inputs.year.value.trim(),
+        link: inputs.link.value.trim(),
+        accessNote: inputs.accessNote.value.trim(),
+        description: inputs.description.value.trim(),
+        outOfDateNote: inputs.outOfDateNote.value.trim()
+      };
+      if (guide) {
+        Object.assign(guide, formValues);
+      } else {
+        var existingIds = researchContent.guides.map(function (g) { return g.id; });
+        formValues.id = uniqueId(slugify(title), existingIds);
+        researchContent.guides.push(formValues);
+      }
+      openGuideEditorId = null;
+      researchChanged();
+    });
+
+    var cancelBtn = document.createElement('button');
+    cancelBtn.type = 'button'; cancelBtn.className = 'btn ghost'; cancelBtn.style.marginTop = '8px';
+    cancelBtn.textContent = 'Cancel';
+    cancelBtn.addEventListener('click', function () { openGuideEditorId = null; renderGuideList(); });
+
+    box.appendChild(saveBtn);
+    box.appendChild(cancelBtn);
+    return box;
+  }
+
+  document.getElementById('addGuideBtn').addEventListener('click', function () {
+    openGuideEditorId = 'NEW';
+    renderGuideList();
+  });
+
+  // ---------------- Timeline Milestones ----------------
+
+  var openMilestoneEditorId = null;
+
+  function renderMilestoneList() {
+    var wrap = document.getElementById('milestoneList');
+    var query = document.getElementById('researchSearch').value.trim();
+    wrap.innerHTML = '';
+
+    if (!researchContent.milestones.length) {
+      wrap.innerHTML = '<p class="field-example" style="margin:0 0 8px;">No milestones yet.</p>';
+    }
+
+    researchContent.milestones.forEach(function (ms) {
+      if (!matchesSearch([ms.title, ms.sentence, ms.authors, ms.year, ms.id], query)) return;
+
+      var card = document.createElement('div');
+      card.className = 'row-card';
+
+      var head = document.createElement('div');
+      head.className = 'row-head';
+      head.innerHTML =
+        '<div class="row-title">' + DysmusiaResearch.escapeHtml(ms.title || '(untitled milestone)') +
+        '<div class="row-sub">' + DysmusiaResearch.escapeHtml(ms.year || ms.id) + '</div></div>';
+
+      var actions = document.createElement('div');
+      actions.className = 'row-actions';
+
+      var editBtn = document.createElement('button');
+      editBtn.type = 'button'; editBtn.textContent = 'Edit';
+      editBtn.addEventListener('click', function () {
+        openMilestoneEditorId = (openMilestoneEditorId === ms.id) ? null : ms.id;
+        renderMilestoneList();
+      });
+
+      var delBtn = document.createElement('button');
+      delBtn.type = 'button'; delBtn.className = 'danger'; delBtn.textContent = 'Delete';
+      delBtn.addEventListener('click', function () {
+        pendingDelete = { kind: 'milestone', id: ms.id };
+        renderMilestoneList();
+      });
+
+      actions.appendChild(editBtn);
+      actions.appendChild(delBtn);
+      head.appendChild(actions);
+      card.appendChild(head);
+
+      if (pendingDelete && pendingDelete.kind === 'milestone' && pendingDelete.id === ms.id) {
+        var confirmBox = document.createElement('div');
+        confirmBox.className = 'confirm-delete';
+        confirmBox.innerHTML = '<span>Delete “' + DysmusiaResearch.escapeHtml(ms.title) + '”? This can’t be undone.</span>';
+        var yesBtn = document.createElement('button'); yesBtn.className = 'yes'; yesBtn.textContent = 'Delete milestone';
+        yesBtn.addEventListener('click', function () {
+          researchContent.milestones = researchContent.milestones.filter(function (m) { return m.id !== ms.id; });
+          pendingDelete = null;
+          researchChanged();
+        });
+        var noBtn = document.createElement('button'); noBtn.className = 'no'; noBtn.textContent = 'Cancel';
+        noBtn.addEventListener('click', function () { pendingDelete = null; renderMilestoneList(); });
+        confirmBox.appendChild(yesBtn);
+        confirmBox.appendChild(noBtn);
+        card.appendChild(confirmBox);
+      }
+
+      if (openMilestoneEditorId === ms.id) {
+        card.appendChild(buildMilestoneEditor(ms));
+      }
+
+      wrap.appendChild(card);
+    });
+
+    if (openMilestoneEditorId === 'NEW') {
+      var newCard = document.createElement('div');
+      newCard.className = 'row-card';
+      newCard.appendChild(buildMilestoneEditor(null));
+      wrap.appendChild(newCard);
+    }
+  }
+
+  function buildMilestoneEditor(ms) {
+    var box = document.createElement('div');
+    box.className = 'inline-editor';
+    var inputs = {};
+
+    function field(labelText, key, type, example) {
+      var f = document.createElement('div');
+      f.className = 'field';
+      var l = document.createElement('label');
+      l.textContent = labelText;
+      f.appendChild(l);
+      var input = document.createElement(type === 'textarea' ? 'textarea' : 'input');
+      if (type !== 'textarea') input.type = 'text';
+      input.value = ms ? (ms[key] || '') : '';
+      if (example) input.placeholder = example;
+      inputs[key] = input;
+      f.appendChild(input);
+      if (example) {
+        var ex = document.createElement('p');
+        ex.className = 'field-example';
+        ex.textContent = 'Example: ' + example;
+        f.appendChild(ex);
+      }
+      return f;
+    }
+
+    box.appendChild(field('Year', 'year', 'text', '1970s'));
+    box.appendChild(field('Title', 'title', 'text', 'Early multisensory notation teaching'));
+    box.appendChild(field('Sentence (one line, shown on the Research Timeline)', 'sentence', 'textarea', 'Margaret Hubicki develops the Colour Staff system for teaching notation.'));
+    box.appendChild(field('Authors / people (optional)', 'authors', 'text', 'Margaret Hubicki'));
+
+    var saveBtn = document.createElement('button');
+    saveBtn.type = 'button'; saveBtn.className = 'btn purple'; saveBtn.textContent = ms ? 'Save milestone' : 'Add milestone';
+    saveBtn.style.marginRight = '8px'; saveBtn.style.marginTop = '8px';
+    saveBtn.addEventListener('click', function () {
+      var title = inputs.title.value.trim();
+      var year = inputs.year.value.trim();
+      if (!title || !year) {
+        document.getElementById('researchStatusText').textContent = 'Give the milestone a year and a title before saving.';
+        return;
+      }
+      var formValues = {
+        year: year,
+        title: title,
+        sentence: inputs.sentence.value.trim(),
+        authors: inputs.authors.value.trim()
+      };
+      if (ms) {
+        Object.assign(ms, formValues);
+      } else {
+        var existingIds = researchContent.milestones.map(function (m) { return m.id; });
+        formValues.id = uniqueId(slugify(year + '-' + title), existingIds);
+        researchContent.milestones.push(formValues);
+      }
+      openMilestoneEditorId = null;
+      researchChanged();
+    });
+
+    var cancelBtn = document.createElement('button');
+    cancelBtn.type = 'button'; cancelBtn.className = 'btn ghost'; cancelBtn.style.marginTop = '8px';
+    cancelBtn.textContent = 'Cancel';
+    cancelBtn.addEventListener('click', function () { openMilestoneEditorId = null; renderMilestoneList(); });
+
+    box.appendChild(saveBtn);
+    box.appendChild(cancelBtn);
+    return box;
+  }
+
+  document.getElementById('addMilestoneBtn').addEventListener('click', function () {
+    openMilestoneEditorId = 'NEW';
+    renderMilestoneList();
   });
 
   // ---------------- Publish / download (research.json) ----------------

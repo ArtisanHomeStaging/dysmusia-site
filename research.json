@@ -1,13 +1,61 @@
 {
   "categories": [
-    { "id": "dysmusia", "title": "Dysmusia", "description": "Understanding persistent difficulties with musical notation.", "icon": "note", "order": 1 },
-    { "id": "music-dyslexia", "title": "Music & Dyslexia", "description": "Exploring connections between language and musical learning.", "icon": "link", "order": 2 },
-    { "id": "cognitive-neuro", "title": "Cognitive & Neurological Processing", "description": "Understanding how the brain processes music.", "icon": "brain", "order": 3 },
-    { "id": "rhythm-timing", "title": "Rhythm & Timing", "description": "Rhythmic processing, sequencing, and timing.", "icon": "pulse", "order": 4 },
-    { "id": "lived-experiences", "title": "Lived Experiences", "description": "Listening to the voices of musicians with learning differences.", "icon": "quote", "order": 5 },
-    { "id": "teaching-learning", "title": "Teaching & Learning", "description": "Accessible instruction and teaching strategies.", "icon": "book", "order": 6 },
-    { "id": "identification-assessment", "title": "Identification & Assessment", "description": "Recognizing and assessing musical learning difficulties.", "icon": "check", "order": 7 },
-    { "id": "all-research", "title": "All Research", "description": "Browse the complete collection of scholarly publications.", "icon": "stack", "order": 8 }
+    {
+      "id": "dysmusia",
+      "title": "Dysmusia",
+      "description": "Understanding persistent difficulties with musical notation.",
+      "icon": "note",
+      "order": 1
+    },
+    {
+      "id": "music-dyslexia",
+      "title": "Music & Dyslexia",
+      "description": "Exploring connections between language and musical learning.",
+      "icon": "link",
+      "order": 2
+    },
+    {
+      "id": "cognitive-neuro",
+      "title": "Cognitive & Neurological Processing",
+      "description": "Understanding how the brain processes music.",
+      "icon": "brain",
+      "order": 3
+    },
+    {
+      "id": "rhythm-timing",
+      "title": "Rhythm & Timing",
+      "description": "Rhythmic processing, sequencing, and timing.",
+      "icon": "pulse",
+      "order": 4
+    },
+    {
+      "id": "lived-experiences",
+      "title": "Lived Experiences",
+      "description": "Listening to the voices of musicians with learning differences.",
+      "icon": "quote",
+      "order": 5
+    },
+    {
+      "id": "teaching-learning",
+      "title": "Teaching & Learning",
+      "description": "Accessible instruction and teaching strategies.",
+      "icon": "book",
+      "order": 6
+    },
+    {
+      "id": "identification-assessment",
+      "title": "Identification & Assessment",
+      "description": "Recognizing and assessing musical learning difficulties.",
+      "icon": "check",
+      "order": 7
+    },
+    {
+      "id": "all-research",
+      "title": "All Research & Articles",
+      "description": "Browse every study and article.",
+      "icon": "stack",
+      "order": 8
+    }
   ],
   "articles": [
     {
@@ -26,11 +74,18 @@
       "researchLocation": "",
       "latitude": 53.3261,
       "longitude": -2.2328,
-      "categories": ["dysmusia", "cognitive-neuro"],
+      "categories": [
+        "dysmusia",
+        "cognitive-neuro"
+      ],
       "whatTheyStudied": "Gordon discusses developmental dysmusia as a possible specific difficulty in reading musical notation. He draws on neurological research and describes two children who could play piano but struggled to read music, relying instead on listening and memorization.",
       "whatTheyFound": "Gordon discusses evidence that reading music and reading language involve different but related areas of the brain. His letter raises the possibility that a music-reading difficulty can exist separately from musical ability.",
       "meaningForTeachers": "Children who struggle to read music may become frustrated and lose confidence despite their musical ability. Recognizing a specific difficulty could help them see that it is not a lack of effort or intelligence. Gordon also suggests learning by ear as one possible way to help.",
-      "limitations": "This is a letter to the editor, not an experimental study. It draws on existing research and individual examples and does not establish dysmusia as a diagnosis. Gordon's aim was to encourage others to report similar cases."
+      "limitations": "This is a letter to the editor, not an experimental study. It draws on existing research and individual examples and does not establish dysmusia as a diagnosis. Gordon's aim was to encourage others to report similar cases.",
+      "cardLabel": "Article or commentary",
+      "studiedLabel": "What it's about",
+      "foundLabel": "Main points",
+      "timelineSentence": "A letter proposes \"developmental dysmusia\" as a specific difficulty with reading music."
     },
     {
       "id": "jaarsma-1998-pilot-study",
@@ -48,11 +103,16 @@
       "researchLocation": "Middle Holland region, Netherlands",
       "latitude": 52.1518,
       "longitude": 4.4811,
-      "categories": ["music-dyslexia", "teaching-learning"],
+      "categories": [
+        "music-dyslexia",
+        "teaching-learning"
+      ],
       "whatTheyStudied": "Researchers compared how five children with dyslexia and four children without dyslexia learned to read musical notation. Over five weeks of individual lessons, they tracked accuracy, response time, progress and types of errors.",
       "whatTheyFound": "Both groups improved, but the children with dyslexia needed more time and made more mistakes. They were especially likely to confuse notes a third apart, such as two neighboring line notes or two neighboring space notes. The results suggest that knowing a note and recognizing it automatically are different parts of learning.",
       "meaningForTeachers": "A student may understand notation but still be slow to recognize and use it while playing. Repeated mistakes don't necessarily mean a lack of effort or understanding. The authors suggest teaching notation through playing and recurring musical patterns, not only through isolated note-naming.",
-      "limitations": "This was a pilot study with only nine children, so the findings can't be applied to all children with dyslexia or to people with dysmusia. It did not compare teaching methods or test color-coded or picture-based notation. The teaching ideas are the authors' suggestions, not tested results."
+      "limitations": "This was a pilot study with only nine children, so the findings can't be applied to all children with dyslexia or to people with dysmusia. It did not compare teaching methods or test color-coded or picture-based notation. The teaching ideas are the authors' suggestions, not tested results.",
+      "cardLabel": "Research study",
+      "timelineSentence": "Children with dyslexia need more time to learn notation and make more mistakes, a small Dutch study finds."
     },
     {
       "id": "ruijssenaars-tappel-jaarsma-2021",
@@ -71,11 +131,16 @@
       "researchLocation": "Netherlands",
       "latitude": 53.2191,
       "longitude": 6.568,
-      "categories": ["music-dyslexia", "lived-experiences"],
+      "categories": [
+        "music-dyslexia",
+        "lived-experiences"
+      ],
       "whatTheyStudied": "Researchers surveyed 81 experienced musicians, 18 with dyslexia and 63 without, about reading notation, rhythm, sight-reading, memory, practice and performing under stress.",
       "whatTheyFound": "Musicians with dyslexia reported significantly more difficulty with 22 of 27 musical skills, including note recognition, sight-reading and performing under pressure. Years of experience did not always remove these difficulties. Some described ways of managing, such as listening first, enlarging the music and breaking down rhythms.",
       "meaningForTeachers": "Strong musicianship and difficulty reading notation can exist together. Listening before reading, larger notation and extra preparation time may help some students, though this study did not test those strategies.",
-      "limitations": "The results are self-reported, not measured, and dyslexia diagnoses could not be confirmed. The groups also differed in age, musical experience and the age they began lessons. The study did not look at dysmusia as a separate condition."
+      "limitations": "The results are self-reported, not measured, and dyslexia diagnoses could not be confirmed. The groups also differed in age, musical experience and the age they began lessons. The study did not look at dysmusia as a separate condition.",
+      "cardLabel": "Research study",
+      "timelineSentence": "Experienced musicians with dyslexia still report difficulty with notation."
     },
     {
       "id": "morrow-2017-the-strad",
@@ -93,11 +158,18 @@
       "researchLocation": "",
       "latitude": 32.7356,
       "longitude": -97.1071,
-      "categories": ["dysmusia", "teaching-learning"],
+      "categories": [
+        "dysmusia",
+        "teaching-learning"
+      ],
       "whatTheyStudied": "Morrow, a cellist and Certified Academic Language Therapist, looks at music-reading difficulties in string students and how methods from dyslexia therapy might be adapted to teach notation. She also describes an informal survey of 84 string teachers and directors.",
       "whatTheyFound": "In the survey, 96.5% said they had taught students who did not or could not learn to read music through standard instruction. Morrow argues that string teaching is usually built around learning to play, not learning to read, which can leave some students confused about how notation works.",
       "meaningForTeachers": "Morrow recommends teaching notation explicitly and in a careful order, without skipping steps, and adding new material only when earlier material is secure. These are her professional recommendations, not strategies tested in this article.",
-      "limitations": "This is a professional article, not a controlled study. The survey was informal and anonymous, and drew on Facebook groups and conference attendees, so its percentages can't show how common dysmusia is. The article does not report a test of the teaching approach."
+      "limitations": "This is a professional article, not a controlled study. The survey was informal and anonymous, and drew on Facebook groups and conference attendees, so its percentages can't show how common dysmusia is. The article does not report a test of the teaching approach.",
+      "cardLabel": "Article or commentary",
+      "studiedLabel": "What it's about",
+      "foundLabel": "Main points",
+      "timelineSentence": "A cellist and language therapist applies dyslexia teaching methods to reading music."
     },
     {
       "id": "flach-timmermans-korpershoek-2016",
@@ -115,11 +187,16 @@
       "researchLocation": "Northern Netherlands",
       "latitude": 53.2191,
       "longitude": 6.568,
-      "categories": ["music-dyslexia", "teaching-learning"],
+      "categories": [
+        "music-dyslexia",
+        "teaching-learning"
+      ],
       "whatTheyStudied": "Researchers tested whether the size, staff color or note-stem direction of printed music affected reading accuracy. The 72 children, ages 8 to 13, included 18 with dyslexia, 13 with other reading difficulties and 41 without reading difficulties.",
       "whatTheyFound": "Larger notation reduced errors, especially for children with dyslexia. Keeping all note stems in the same direction also helped. Colored staff lines did not significantly improve accuracy, although most of the children with dyslexia preferred them.",
       "meaningForTeachers": "Simple changes to printed music, especially enlarging it, may help students who struggle to read notation. The format a student likes best may not be the one that improves accuracy. This study tested colored staff lines, not color-coded notes.",
-      "limitations": "Only 18 children had dyslexia, and the study used short reading exercises rather than full pieces. The findings may not apply to all students or all kinds of music."
+      "limitations": "Only 18 children had dyslexia, and the study used short reading exercises rather than full pieces. The findings may not apply to all students or all kinds of music.",
+      "cardLabel": "Research study",
+      "timelineSentence": "Larger notation helps children with dyslexia read music more accurately."
     },
     {
       "id": "mishra-2015-how-the-brain-reads-music",
@@ -137,11 +214,19 @@
       "researchLocation": "",
       "latitude": 38.6254,
       "longitude": -90.19,
-      "categories": ["dysmusia", "music-dyslexia", "cognitive-neuro"],
+      "categories": [
+        "dysmusia",
+        "music-dyslexia",
+        "cognitive-neuro"
+      ],
       "whatTheyStudied": "This overview compares how the brain processes written music and written language. Drawing on brain research and clinical cases, it asks whether someone can have difficulty reading music without difficulty reading text.",
       "whatTheyFound": "Reading music uses many brain systems at once, including visual, auditory and motor areas. It shares some of these with text reading, but the two are largely independent. After brain injury or disease, some people lost one ability and kept the other. The author notes that no conclusive case of musical dyslexia had been reported.",
       "meaningForTeachers": "A student may struggle with notation despite strong musical ability or no trouble reading text. It may help to look at pitch, staff position and rhythm symbols as separate skills.",
-      "limitations": "This is an overview, not an original study. Much of its evidence comes from people who lost abilities after brain injury or disease, which does not establish the causes, symptoms or diagnosis of developmental dysmusia. It does not test teaching strategies."
+      "limitations": "This is an overview, not an original study. Much of its evidence comes from people who lost abilities after brain injury or disease, which does not establish the causes, symptoms or diagnosis of developmental dysmusia. It does not test teaching strategies.",
+      "cardLabel": "Article or commentary",
+      "studiedLabel": "What it's about",
+      "foundLabel": "Main points",
+      "timelineSentence": "An overview finds no conclusive case of musical dyslexia yet."
     },
     {
       "id": "hebert-2008-case-study",
@@ -159,11 +244,133 @@
       "researchLocation": "Canada",
       "latitude": 45.5017,
       "longitude": -73.5673,
-      "categories": ["dysmusia", "music-dyslexia", "rhythm-timing", "identification-assessment"],
+      "categories": [
+        "dysmusia",
+        "music-dyslexia",
+        "rhythm-timing",
+        "identification-assessment"
+      ],
       "whatTheyStudied": "Researchers asked whether music dyslexia could exist as a specific difficulty with reading notation. They created a set of music-reading tests, gave it to 19 advanced musicians without reading difficulties, and compared the results with those of a 24-year-old university music student who had long struggled to read both music and text.",
       "whatTheyFound": "The student had difficulty with several music-reading tasks, particularly reading pitch and rhythm from notation and recognizing familiar melodies on the page. She did much better when music was presented by ear, and on one measure — repeating back a rhythm she had just heard — she scored above the typical range. Her pitch reading and rhythm reading were affected differently. The researchers concluded that she might have developmental dyslexia for both music and text.",
       "meaningForTeachers": "A student can have real musical skill and still struggle to read notation. It may help to look at pitch, rhythm and symbols separately, and to compare what a student can do from the page with what they can do by ear. The study did not test teaching strategies.",
-      "limitations": "This is a study of one musician, who also had text-reading and attention difficulties, so the cause of her music-reading problems is uncertain. The tests were exploratory and are not a validated way to diagnose dysmusia."
+      "limitations": "This is a study of one musician, who also had text-reading and attention difficulties, so the cause of her music-reading problems is uncertain. The tests were exploratory and are not a validated way to diagnose dysmusia.",
+      "cardLabel": "Research study",
+      "timelineSentence": "A case study of a music student who may have dyslexia for both music and text."
+    },
+    {
+      "id": "macmillan-2005-suzuki-helps",
+      "title": "Music and Dyslexia – and How Suzuki Helps",
+      "headline": "How can the Suzuki method help students with dyslexia?",
+      "authors": "Jenny Macmillan",
+      "year": "2005",
+      "publication": "European Suzuki Association Web Journal",
+      "link": "http://www.jennymacmillan.co.uk/uploads/6/6/2/1/66215923/music_and_dyslexia_for_esj.pdf",
+      "accessNote": "Free to read (PDF)",
+      "articleType": "Professional Article / Teaching Commentary",
+      "institution": "",
+      "city": "Cambridge",
+      "country": "United Kingdom",
+      "researchLocation": "",
+      "latitude": 52.1976,
+      "longitude": 0.1392,
+      "categories": [
+        "music-dyslexia",
+        "teaching-learning"
+      ],
+      "cardLabel": "Article or commentary",
+      "studiedLabel": "What it's about",
+      "foundLabel": "Main points",
+      "whatTheyStudied": "Macmillan, a Suzuki piano teacher, reviews the thin research literature on music and dyslexia, then argues that the Suzuki method's ear-before-notation sequence — multisensory, structured, and built on repetition — addresses many of the specific difficulties dyslexic students face in learning an instrument.",
+      "whatTheyFound": "Students with dyslexia often struggle with notation, rhythm, and memory, and may think holistically rather than step-by-step. Listening to recordings before reading, learning rhythm and melody separately, and building skills through repetition and group lessons all support the way the Suzuki method already teaches.",
+      "meaningForTeachers": "A student who learns a piece \"whole\" before reading it note by note isn't avoiding the work — that may be how they learn best. Starting with listening, keeping rhythm and notation separate at first, and building steady routines can make notation easier to approach later.",
+      "limitations": "This is a teaching article, not a research study — it draws on a handful of case studies, informal reports, and the author's own teaching experience rather than controlled research. Its claims about why the Suzuki method helps are reasoned arguments, not tested outcomes.",
+      "timelineSentence": "A teacher explains how learning by ear first can help students with dyslexia."
     }
-  ]
+  ],
+  "books": [
+    {
+      "id": "miles-westcombe-2001",
+      "title": "Music and Dyslexia: Opening New Doors",
+      "authors": "T. R. Miles & John Westcombe (eds.)",
+      "publisher": "Whurr",
+      "year": "2001",
+      "eyebrow": "Edited volume · Case studies & research",
+      "usefulFor": "teachers and specialists wanting the closest thing to a field reference",
+      "focus": "a collected volume of case studies and research papers, including Margaret Hubicki's writing on multisensory notation teaching",
+      "whyHere": "it's one of the few book-length treatments dedicated specifically to music and dyslexia, gathering multiple specialists' work in one place",
+      "link": "https://www.amazon.com/Music-Dyslexia-Opening-New-Doors/dp/1861562055",
+      "accessNote": "",
+      "categories": [
+        "music-dyslexia",
+        "lived-experiences",
+        "teaching-learning"
+      ],
+      "timelineSentence": "Case studies and research on musicians with dyslexia.",
+      "authorsLabel": "Editors"
+    },
+    {
+      "id": "oglethorpe-2002",
+      "title": "Instrumental Music for Dyslexics: A Teaching Handbook",
+      "authors": "Sheila Oglethorpe",
+      "publisher": "Whurr",
+      "year": "2002",
+      "eyebrow": "Teaching handbook · 2nd edition",
+      "usefulFor": "music teachers, especially piano",
+      "focus": "how dyslexia affects learning an instrument, including rhythm, memory and sight-reading",
+      "whyHere": "a practical, full-length handbook for music teachers",
+      "link": "https://www.wiley-vch.de/en/areas-interest/humanities-social-sciences/instrumental-music-for-dyslexics-978-1-86156-291-3",
+      "accessNote": "",
+      "categories": [
+        "music-dyslexia",
+        "teaching-learning",
+        "rhythm-timing"
+      ],
+      "timelineSentence": "A handbook for music teachers, in its second edition.",
+      "authorsLabel": "Author"
+    },
+    {
+      "id": "miles-westcombe-ditchfield-2008",
+      "title": "Music and Dyslexia: A Positive Approach",
+      "authors": "T. R. Miles, John Westcombe & Diana Ditchfield (eds.)",
+      "publisher": "Wiley",
+      "year": "2008",
+      "eyebrow": "Edited volume · Updated edition",
+      "usefulFor": "teachers, parents and musicians with dyslexia",
+      "focus": "teaching, musicians' experiences and brain research",
+      "whyHere": "the follow-up to Opening New Doors, with newer research",
+      "link": "https://www.prestomusic.com/books/products/7536817--music-and-dyslexia-a-positive-approach",
+      "accessNote": "",
+      "categories": [
+        "music-dyslexia",
+        "lived-experiences",
+        "teaching-learning",
+        "cognitive-neuro"
+      ],
+      "timelineSentence": "A follow-up book adds newer research and teaching advice.",
+      "authorsLabel": "Editors"
+    }
+  ],
+  "guides": [
+    {
+      "id": "bda-music-inclusive-teaching",
+      "title": "Music and Inclusive Teaching",
+      "org": "British Dyslexia Association Music Committee",
+      "year": "c. 2012",
+      "link": "https://musicteachers.co.uk/media/information-british-dyslexia-association-music-committee.pdf",
+      "accessNote": "Free to read (PDF)",
+      "description": "Signs of dyslexia, common difficulties, and teaching strategies for music teachers.",
+      "outOfDateNote": "Exam and contact details may be out of date."
+    },
+    {
+      "id": "abrsm-making-music-accessible-2019",
+      "title": "Making Music Accessible: Teaching Students with Dyslexia",
+      "org": "ABRSM",
+      "year": "2019",
+      "link": "https://www.dyslexiasparks.org.uk/wp-content/uploads/2023/04/Making-Music-Accessible-Teaching-students-with-dyslexia.pdf",
+      "accessNote": "Free to read (PDF)",
+      "description": "Recognizing dyslexia and supporting students in music lessons.",
+      "outOfDateNote": ""
+    }
+  ],
+  "milestones": []
 }
