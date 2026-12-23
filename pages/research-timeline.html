@@ -146,7 +146,7 @@
       byDecade[label].forEach(function (a) {
         html += '<a class="tl-item" href="research-summaries.html#article-' + R.escapeHtml(a.id) + '" style="text-decoration:none; color:inherit;">' +
           '<div class="yr">' + R.escapeHtml(a.year) + '</div>' +
-          '<div><h3>' + R.escapeHtml(a.headline || a.title) + '</h3><p>' + R.escapeHtml(a.authors) + '</p></div>' +
+          '<div><h3>' + R.escapeHtml(a.title || a.headline) + '</h3><p>' + R.escapeHtml(a.authors) + '</p></div>' +
           '</a>';
       });
       html += '</div></div>';
@@ -157,7 +157,7 @@
       undated.forEach(function (a) {
         html += '<a class="tl-item" href="research-summaries.html#article-' + R.escapeHtml(a.id) + '" style="text-decoration:none; color:inherit;">' +
           '<div class="yr">\u2014</div>' +
-          '<div><h3>' + R.escapeHtml(a.headline || a.title) + '</h3><p>' + R.escapeHtml(a.authors) + '</p></div>' +
+          '<div><h3>' + R.escapeHtml(a.title || a.headline) + '</h3><p>' + R.escapeHtml(a.authors) + '</p></div>' +
           '</a>';
       });
       html += '</div></div>';

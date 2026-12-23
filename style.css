@@ -271,6 +271,7 @@ section .wrap{padding-top:8px;}
 }
 .study-card .eyebrow{color:var(--purple);}
 .study-card h3{font-size:19px; font-weight:600; margin:8px 0 22px;}
+.study-card .title-translation{font-size:13px; font-style:italic; color:var(--ink-soft); margin:-14px 0 22px;}
 .study-grid{display:grid; grid-template-columns:1fr 1fr; gap:20px 28px;}
 .study-grid + .study-grid{margin-top:22px;}
 .study-block .label{
@@ -278,6 +279,11 @@ section .wrap{padding-top:8px;}
   color:var(--gold); display:block; margin-bottom:6px;
 }
 .study-block p{font-size:14px; color:var(--ink-soft); line-height:1.6; margin:0;}
+.study-card .read-original{
+  display:inline-block; margin-top:22px; font-family:'Inter',sans-serif; font-size:14px; font-weight:600;
+  color:var(--purple); text-decoration:none; border-bottom:1px solid var(--purple);
+}
+.study-card .access-note{display:block; margin-top:6px; font-size:12px; color:var(--ink-soft);}
 
 /* ============ RESEARCH BAND (landing page) ============ */
 .research-card{

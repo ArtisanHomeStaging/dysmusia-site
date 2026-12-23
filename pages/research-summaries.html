@@ -133,12 +133,11 @@
       ? (article.institution ? article.authors + ' | ' + article.institution : article.authors)
       : (article.institution || '');
 
-    // Heading: the real article title when one is saved (linked, if a link
-    // is saved too); otherwise fall back to the plain-language headline.
+    // Heading: the real article title when one is saved, otherwise the
+    // plain-language headline. Plain text only — the link to the original
+    // lives in its own line at the bottom of the card, not on the title.
     var headingText = article.title || article.headline;
-    var headingHtml = (article.title && article.link)
-      ? '<a href="' + R.escapeHtml(article.link) + '" target="_blank" rel="noopener" style="color:inherit; text-decoration:none; border-bottom:1px solid var(--purple);">' + R.escapeHtml(headingText) + '</a>'
-      : R.escapeHtml(headingText);
+    var titleTranslation = article.title ? article.titleTranslation : '';
 
     var detailsGrid = studyBlock('Published', article.year) +
       studyBlock('Publication', article.publication) +
@@ -150,11 +149,18 @@
       studyBlock('What it might mean for teachers', article.meaningForTeachers) +
       studyBlock('Limitations', article.limitations);
 
+    var readOriginal = article.link
+      ? '<a class="read-original" href="' + R.escapeHtml(article.link) + '" target="_blank" rel="noopener">Read the original article &rarr;</a>' +
+        (article.accessNote ? '<span class="access-note">' + R.escapeHtml(article.accessNote) + '</span>' : '')
+      : '';
+
     return '<div class="study-card" id="article-' + R.escapeHtml(article.id) + '">' +
       (eyebrow ? '<span class="eyebrow">' + R.escapeHtml(eyebrow) + '</span>' : '') +
-      '<h3>' + headingHtml + '</h3>' +
+      '<h3>' + R.escapeHtml(headingText) + '</h3>' +
+      (titleTranslation ? '<p class="title-translation">' + R.escapeHtml(titleTranslation) + '</p>' : '') +
       (detailsGrid ? '<div class="study-grid">' + detailsGrid + '</div>' : '') +
       (studyGrid ? '<div class="study-grid">' + studyGrid + '</div>' : '') +
+      readOriginal +
     '</div>';
   }
 
