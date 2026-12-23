@@ -114,40 +114,53 @@
 </footer>
 <script src="../research-loader.js"></script>
 <script>
-  function metaRow(label, value, href) {
+  function studyBlock(label, value) {
     if (!value) return '';
     var R = DysmusiaResearch;
-    var valHtml = href
-      ? '<a href="' + R.escapeHtml(href) + '" target="_blank" rel="noopener">' + R.escapeHtml(value) + '</a>'
-      : R.escapeHtml(value);
-    return '<div class="row"><span class="k">' + label + '</span><span>' + valHtml + '</span></div>';
+    return '<div class="study-block"><span class="label">' + R.escapeHtml(label) + '</span><p>' + R.escapeHtml(value) + '</p></div>';
   }
 
   function renderCard(article) {
     var R = DysmusiaResearch;
     var studiedLabel = article.studiedLabel || 'What they studied';
     var foundLabel = article.foundLabel || 'What they found';
-    var meta = metaRow('Article title', article.title, article.link) +
-      metaRow('Authors', article.authors) +
-      metaRow('Published', article.year) +
-      metaRow('Publication', article.publication) +
-      metaRow("Lead author's institution", article.institution) +
-      metaRow('Research location', article.researchLocation) +
-      metaRow('Article type', article.articleType);
 
-    var eyebrowParts = [article.institution, article.authors].filter(Boolean);
-    var eyebrow = eyebrowParts.length ? eyebrowParts.join(' \u00b7 ') : '';
+    // Purple line: authors, then institution if present. If there are no
+    // authors, fall back to institution alone (or nothing) rather than
+    // forcing the new "authors | institution" shape onto a card that has
+    // no authors to show.
+    var eyebrow = article.authors
+      ? (article.institution ? article.authors + ' | ' + article.institution : article.authors)
+      : (article.institution || '');
+
+    // Heading: the real article title when one is saved, otherwise the
+    // plain-language headline. Plain text only — the link to the original
+    // lives in its own line at the bottom of the card, not on the title.
+    var headingText = article.title || article.headline;
+    var titleTranslation = article.title ? article.titleTranslation : '';
+
+    var detailsGrid = studyBlock('Published', article.year) +
+      studyBlock('Publication', article.publication) +
+      studyBlock('Research location', article.researchLocation) +
+      studyBlock('Article type', article.articleType);
+
+    var studyGrid = studyBlock(studiedLabel, article.whatTheyStudied) +
+      studyBlock(foundLabel, article.whatTheyFound) +
+      studyBlock('What it might mean for teachers', article.meaningForTeachers) +
+      studyBlock('Limitations', article.limitations);
+
+    var readOriginal = article.link
+      ? '<a class="read-original" href="' + R.escapeHtml(article.link) + '" target="_blank" rel="noopener">Read the original article &rarr;</a>' +
+        (article.accessNote ? '<span class="access-note">' + R.escapeHtml(article.accessNote) + '</span>' : '')
+      : '';
 
     return '<div class="study-card" id="article-' + R.escapeHtml(article.id) + '">' +
       (eyebrow ? '<span class="eyebrow">' + R.escapeHtml(eyebrow) + '</span>' : '') +
-      '<h3>' + R.escapeHtml(article.headline) + '</h3>' +
-      '<div class="study-grid">' +
-        '<div class="study-block"><span class="label">' + R.escapeHtml(studiedLabel) + '</span><p>' + R.escapeHtml(article.whatTheyStudied) + '</p></div>' +
-        '<div class="study-block"><span class="label">' + R.escapeHtml(foundLabel) + '</span><p>' + R.escapeHtml(article.whatTheyFound) + '</p></div>' +
-        '<div class="study-block"><span class="label">What it might mean for teachers</span><p>' + R.escapeHtml(article.meaningForTeachers) + '</p></div>' +
-        '<div class="study-block"><span class="label">Limitations</span><p>' + R.escapeHtml(article.limitations) + '</p></div>' +
-      '</div>' +
-      (meta ? '<div class="article-meta">' + meta + '</div>' : '') +
+      '<h3>' + R.escapeHtml(headingText) + '</h3>' +
+      (titleTranslation ? '<p class="title-translation">' + R.escapeHtml(titleTranslation) + '</p>' : '') +
+      (detailsGrid ? '<div class="study-grid">' + detailsGrid + '</div>' : '') +
+      (studyGrid ? '<div class="study-grid">' + studyGrid + '</div>' : '') +
+      readOriginal +
     '</div>';
   }
 

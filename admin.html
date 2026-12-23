@@ -844,7 +844,7 @@
   var ARTICLE_REQUIRED_FIELDS = [
     'title', 'headline', 'authors', 'year', 'publication', 'articleType',
     'institution', 'city', 'country', 'researchLocation', 'latitude', 'longitude',
-    'whatTheyStudied', 'whatTheyFound', 'meaningForTeachers', 'limitations'
+    'whatTheyStudied', 'whatTheyFound', 'meaningForTeachers', 'limitations', 'accessNote'
   ];
 
   function missingFieldCount(article) {
@@ -962,11 +962,13 @@
     }
 
     box.appendChild(field('Article title', 'title', 'text', 'A Case Study of Music and Text Dyslexia'));
+    box.appendChild(field('English title (only if the title above is in another language; shown smaller, under the title)', 'titleTranslation', 'text', 'Dyslexia and Music: Exploratory Research Among Experienced Musicians With and Without Dyslexia'));
     box.appendChild(field('Plain-language headline', 'headline', 'text', 'Can someone have dyslexia for both music and text?'));
     box.appendChild(field('Authors', 'authors', 'text', 'Sylvie Hébert, Renée Béland, Christine Beckett'));
     box.appendChild(field('Year published', 'year', 'text', '2008'));
     box.appendChild(field('Publication', 'publication', 'text', 'Music Perception, 25(4), 369–381'));
     box.appendChild(field('Link to article', 'link', 'text', 'https://doi.org/10.1525/mp.2008.25.4.369'));
+    box.appendChild(field('Access note (shown under the "Read the original article" link)', 'accessNote', 'text', 'Free to read'));
     box.appendChild(field('Article type', 'articleType', 'text', 'Peer-Reviewed Empirical Research / Case Study'));
     box.appendChild(field('Lead author’s institution', 'institution', 'text', 'Université de Montréal'));
     box.appendChild(field('City', 'city', 'text', 'Montreal'));
@@ -1050,11 +1052,13 @@
       var checkedCategories = Object.keys(catChecks).filter(function (id) { return catChecks[id].checked; });
       var formValues = {
         title: inputs.title.value.trim(),
+        titleTranslation: inputs.titleTranslation.value.trim(),
         headline: headline,
         authors: inputs.authors.value.trim(),
         year: inputs.year.value.trim(),
         publication: inputs.publication.value.trim(),
         link: inputs.link.value.trim(),
+        accessNote: inputs.accessNote.value.trim(),
         articleType: inputs.articleType.value.trim(),
         institution: inputs.institution.value.trim(),
         city: inputs.city.value.trim(),
